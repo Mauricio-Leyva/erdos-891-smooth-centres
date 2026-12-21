@@ -2,7 +2,7 @@
 
 A unified **verified partial result** on [Erdős Problem #891](https://www.erdosproblems.com/891), which asks whether for every integer $k \ge 2$ and all sufficiently large $n$, the interval $[n, n + P_k)$ (where $P_k = p_1 p_2 \cdots p_k$ is the $k$-th primorial) contains at least one integer $m$ with $\omega(m) > k$ distinct prime factors.
 
-> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6, 7` (first `k = 7` record: to $10^{14}$, validated by independent sieve `audit7`), heuristic/reduction analyses (`FRONT_A_891.md`, `FRONT_D_891.md`), and a Lean 4 formalization feasibility assessment (`FRONT_C_891.md`).
+> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6, 7` (first `k = 7` record: to $10^{14}$, validated by independent sieve `audit7`), a **verified Lean 4 + mathlib formalization** of the combinatorial core (`lean/`: Lemma 1, offset/square lemmas, Lemma A1, Corollary A1b, the 455-fact, and key witnesses — zero `sorry`, zero `native_decide`, standard axioms only), heuristic/reduction analyses (`FRONT_A_891.md`, `FRONT_D_891.md`), and a Lean 4 feasibility assessment for the remaining Zsigmondy/enumeration layers (`FRONT_C_891.md`).
 
 ## Summary of Results
 
@@ -54,6 +54,18 @@ Initial certified sweep (`verify_sweep_891.py`), extended by the 11-rung ladder 
 
 *(For `k = 7`, `16,313,640 = 9,189,180` automatic band below the first $\omega \ge 8$ integer `9,699,690` plus `7,124,460` sporadic survivors. Validated by `selfcheck`, `smoke7`, and `audit7` — independent $\omega$-sieve set-identical to $10^7$.)*
 
+### 3. Lean 4 + mathlib Formalization (`lean/`, verified 2026-12-21)
+
+Pinned to `leanprover/lean4:v4.37.1` and `mathlib4` `v4.37.1` (`lake-manifest.json` committed). Compiled cleanly with `lake build` (`18455` jobs, 0 errors); `#print axioms` confirms every theorem below depends strictly on `[propext, Classical.choice, Quot.sound]` (no `sorry`, no custom axioms, no `native_decide`):
+
+| Module | Theorems verified |
+| --- | --- |
+| [`lean/Erdos891/Basic.lean`](lean/Erdos891/Basic.lean) | `existsUnique_multiple_in_Ico`, `lemma1_smooth_centre` (general $k$), `lemma1_card_bound` ($B_k(X) \le P \cdot \#\text{centres}$), `window_contains_offset`, `r2_kill_minus_offset` ($r=2$ algebraic kill rule) |
+| [`lean/Erdos891/FrontA.lean`](lean/Erdos891/FrontA.lean) | `lemma_A1` ($B_2(X) \le D(X) + 5M(X+5)$), `cor_A1b_D` ($D(X) \le M_{+1}(X)$), `cor_A1b` ($B_2(X) \le M_{+1}(X) + 5M(X+5)$) |
+| [`lean/Erdos891/Witnesses.lean`](lean/Erdos891/Witnesses.lean) | `omega_455`, `fact_455_below` (all $m \equiv 5 \pmod 6 < 455$ have $\omega \le 2$), `bad_k2_4372`, `not_bad_k2_4373`, `omega_8645_ge_4`, `omega_9699690_ge_8` |
+
+*(Not formalized in Lean: Zsigmondy's theorem — absent from `mathlib` — and the multi-billion-cell exact CRT counts for Theorems 2–5, which remain verified by the Rust engine and independent Python references; see [`FRONT_C_891.md`](FRONT_C_891.md).)*
+
 ## Repository Layout
 
 - [`PROOF.md`](PROOF.md) — Complete, self-contained proof of Lemma 1, Theorems 1–5, the improved-runs section, computational methodology, and research note on the 2-generator second-moment route toward $B_k(X) = o_k((\ln X)^k)$.
@@ -70,6 +82,8 @@ Initial certified sweep (`verify_sweep_891.py`), extended by the 11-rung ladder 
 
 ## Reproduction
 
+# 4. Verify the Lean 4 + mathlib formalization (zero sorry, standard axioms only)
+cd lean && lake exe cache get && lake build
 ```bash
 # 1. Compile and run the zero-dependency Rust CRT+Zsigmondy engine
 rustc -O -C target-cpu=native erdos891_crt.rs -o erdos891_crt
@@ -94,6 +108,8 @@ python3 scripts/verify_frontA.py --ap1e6
 python3 scripts/measure_Mplus1_891.py
 python3 scripts/omega_plus1_diagnostic.py 10000
 python3 scripts/verify_frontD.py
+# 4. Verify the Lean 4 + mathlib formalization (zero sorry, standard axioms only)
+cd lean && lake exe cache get && lake build
 ```
 
 ## License

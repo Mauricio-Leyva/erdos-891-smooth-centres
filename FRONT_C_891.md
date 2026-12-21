@@ -1,7 +1,8 @@
 # Front C — Lean 4 Formalization Feasibility (Erdős #891)
 
 **Date:** 2026-12-21
-**Scope:** can Lemma 1, Theorems 1–4, and the certified-sweep data be formalized in Lean 4 + mathlib? Honest effort estimates, bottleneck analysis. Nothing in this file has been compiled — the toolchain (elan/lean/lake) is not installed on this machine and no `.lean` file exists in the lab.
+**Update (2026-12-21, implemented):** Phases P0–P1 (plus the 455-fact and key witnesses) are now **built and verified** in [`lean/`](lean/) on `leanprover/lean4:v4.37.1` + `mathlib4` `v4.37.1` (`lake build` exit 0, 18,455 jobs, 14 theorems checked with `#print axioms` — strictly `[propext, Classical.choice, Quot.sound]`, zero `sorry`, zero `native_decide`): `Basic.lean` (`lemma1_smooth_centre`, `lemma1_card_bound`, `window_contains_offset`, `r2_kill_minus_offset`), `FrontA.lean` (`lemma_A1`, `cor_A1b_D`, `cor_A1b`), and `Witnesses.lean` (`omega_455`, `fact_455_below`, `bad_k2_4372`, `not_bad_k2_4373`, `omega_8645_ge_4`, `omega_9699690_ge_8`). The original feasibility assessment below remains accurate for the unformalized parts (Zsigmondy and Theorems 2–5's multi-billion-cell enumerations).
+**Original scope (before P0–P1):** can Lemma 1, Theorems 1–4, and the certified-sweep data be formalized in Lean 4 + mathlib? Honest effort estimates, bottleneck analysis.
 
 ---
 
