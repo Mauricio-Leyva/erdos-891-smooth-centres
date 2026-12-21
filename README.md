@@ -82,8 +82,6 @@ Pinned to `leanprover/lean4:v4.37.1` and `mathlib4` `v4.37.1` (`lake-manifest.js
 
 ## Reproduction
 
-# 4. Verify the Lean 4 + mathlib formalization (zero sorry, standard axioms only)
-cd lean && lake exe cache get && lake build
 ```bash
 # 1. Compile and run the zero-dependency Rust CRT+Zsigmondy engine
 rustc -O -C target-cpu=native erdos891_crt.rs -o erdos891_crt
