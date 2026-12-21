@@ -56,53 +56,56 @@ Dividing by $(\ln X)^k$, taking $\limsup_{X \to \infty}$, and letting $R \to \in
 
 ---
 
-## Theorem 2 (Exact Zsigmondy–CRT Bound for $k = 2$, $L = 15{,}120$)
+## Theorem 2 (Exact Zsigmondy–CRT Bound for $k = 2$, $L = 151{,}200$)
 
 For $k = 2$ ($P_2 = 6$),
-$$B_2(X) \le 1.39044\,(\ln X)^2 + O(\ln X)$$
-(eliminating **64.71%** of all $3$-smooth centres $2^a 3^b$ unconditionally, vs. simplex constant $\frac{3}{\ln 2 \ln 3} \approx 3.93959$).
+$$B_2(X) \le 1.32005\,(\ln X)^2 + O(\ln X)$$
+(eliminating **66.49%** of all $3$-smooth centres $2^a 3^b$ unconditionally, vs. simplex constant $\frac{3}{\ln 2 \ln 3} \approx 3.93959$).
 
 **Proof.**
-Restrict to $(a, b) \in \mathbb{Z}_{\ge 3} \times \mathbb{Z}_{\ge 2}$ (boundary contributes $O(\ln X)$). Fix $L = 15{,}120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7$ and let $\mathcal{Q}$ be the $41$ primes $q \in [5, 200{,}000]$ with $\operatorname{ord}_q(2), \operatorname{ord}_q(3) \mid L$. For each $(a, b) \in (\mathbb{Z}/L\mathbb{Z})^2$ and $t \in \{-5, \dots, -1, 1, \dots, 5\}$, we mark $t$ as **killed** ($\omega(c + t) \ge 3$) whenever:
+Restrict to $(a, b) \in \mathbb{Z}_{\ge 3} \times \mathbb{Z}_{\ge 2}$ (boundary contributes $O(\ln X)$). Fix $L = 151{,}200 = 2^5 \cdot 3^3 \cdot 5^2 \cdot 7$ and let $\mathcal{Q}$ be the $68$ primes $q \in [5, 500{,}000]$ with $\operatorname{ord}_q(2), \operatorname{ord}_q(3) \mid L$. Applying the exact same CRT divisibility rules ($2$ distinct primes in $\mathcal{Q}$ for $t \in \{\pm 2, \pm 3, \pm 4\}$; $3$ for $t \in \{\pm 1, \pm 5\}$) and algebraic/Zsigmondy kills for primes dividing $L$:
+- $2 \mid \gcd(a-1, b)$ kills $-2$ ($c - 2 = 2(u-1)(u+1)$, $6 \mid u \ge 6$);
+- $2 \mid \gcd(a, b-1)$ kills $-3$ ($c - 3 = 3(v-1)(v+1)$, $6 \mid v \ge 12$);
+- $2 \mid \gcd(a-2, b)$ kills $-4$ ($c - 4 = 4(w-1)(w+1)$, $6 \mid w \ge 6$ since $a \ge 4$);
+- $r \in \{3, 5, 7\}$ dividing $\gcd(a-1, b)$, $\gcd(a, b-1)$, or $\gcd(a-2, b)$ kills $\pm 2$, $\pm 3$, or $\pm 4$ respectively by Theorem 1;
+- $4 \mid \gcd(a, b)$ kills $-1$ ($c - 1 = (u-1)(u+1)(u^2+1)$, pairwise coprime and $\ge 5$);
+- $r^2 \mid \gcd(a, b)$ ($r \in \{3, 5\}$, since $9, 25 \mid L$) kills $\pm 1$ ($c - 1$ divisible by $(u-1)\Phi_r(u)\Phi_{r^2}(u)$ and $c + 1$ divisible by $(u+1)\Phi_{2r}(u)\Phi_{2r^2}(u)$, $u \ge 6$, by Zsigmondy);
+- $2r \mid \gcd(a, b)$ ($r \in \{3, 5, 7\}$) kills $-1$ ($c - 1$ divisible by $(u-1)(u+1)\Phi_r(u)\Phi_{2r}(u)$, $u \ge 6$);
+- $r_1 r_2 \mid \gcd(a, b)$ (distinct $r_1, r_2 \in \{3, 5, 7\}$) kills $\pm 1$ ($c - 1$ and $c + 1$ each receive $4$ distinct primes by Zsigmondy, $u \ge 6$).
 
-1. **CRT divisibility:** at least $2$ distinct primes in $\mathcal{Q}$ divide $c + t$ for $t \in \{\pm 2, \pm 3, \pm 4\}$ (combined with $2 \mid c+t$ or $3 \mid c+t$), or at least $3$ distinct primes in $\mathcal{Q}$ divide $c + t$ for $t \in \{\pm 1, \pm 5\}$.
-2. **Algebraic / Zsigmondy kills (for primes dividing $L = 2^4 \cdot 3^3 \cdot 5 \cdot 7$):**
-   - $2 \mid \gcd(a-1, b)$ kills $-2$ ($c - 2 = 2(u-1)(u+1)$, $6 \mid u \ge 6$);
-   - $2 \mid \gcd(a, b-1)$ kills $-3$ ($c - 3 = 3(v-1)(v+1)$, $6 \mid v \ge 12$);
-   - $2 \mid \gcd(a-2, b)$ kills $-4$ ($c - 4 = 4(w-1)(w+1)$, $6 \mid w \ge 6$ since $a \ge 4$);
-   - $r \in \{3, 5, 7\}$ dividing $\gcd(a-1, b)$, $\gcd(a, b-1)$, or $\gcd(a-2, b)$ kills $\pm 2$, $\pm 3$, or $\pm 4$ respectively by Theorem 1;
-   - $4 \mid \gcd(a, b)$ kills $-1$ ($c - 1 = (u-1)(u+1)(u^2+1)$, pairwise coprime and $\ge 5$);
-   - $9 \mid \gcd(a, b)$ kills $\pm 1$ ($c - 1 = (u-1)\Phi_3(u)\Phi_9(u)$ and $c + 1$ divisible by $(u+1)\Phi_6(u)\Phi_{18}(u)$, $u \ge 6$, by Zsigmondy);
-   - $2r \mid \gcd(a, b)$ ($r \in \{3, 5, 7\}$) kills $-1$ ($c - 1$ divisible by $(u-1)(u+1)\Phi_r(u)\Phi_{2r}(u)$, $u \ge 6$);
-   - $r_1 r_2 \mid \gcd(a, b)$ (distinct $r_1, r_2 \in \{3, 5, 7\}$) kills $\pm 1$ ($c - 1$ and $c + 1$ each receive $4$ distinct primes by Zsigmondy, $u \ge 6$).
-
-Exact enumeration in `verify_bounds.py` yields $85{,}823{,}472 / 228{,}614{,}400 = 0.37540711\ldots$ surviving classes mod $15{,}120$. Multiplying by the CRT-independent odd-prime tail $\prod_{11 \le r \le 10^5} (1 - 2/r^2) = 0.94014713\ldots$ yields surviving density $\le 0.35293792\ldots$ (**64.71% eliminated**) and $B_2(X) \le 1.390432\,(\ln X)^2 + O(\ln X) < 1.39044\,(\ln X)^2 + O(\ln X)$. $\blacksquare$
+Exact enumeration in `erdos891_crt.rs` (cross-checked to the exact integer against `verify_bounds.py` at $L = 15{,}120$: `85,823,472 / 228,614,400`) yields
+$$8{,}147{,}919{,}457 / 22{,}861{,}440{,}000 = 0.35640447\ldots$$
+surviving classes mod $151{,}200$. Multiplying by the CRT-independent odd-prime tail $\prod_{11 \le r \le 10^5} (1 - 2/r^2) = 0.94014713\ldots$ yields surviving density $\le 0.33507264\ldots$ (**66.49% eliminated**) and $B_2(X) \le 1.320050\,(\ln X)^2 + O(\ln X)$. $\blacksquare$
 
 ---
 
-## Theorem 3 (Exact 3D Zsigmondy–CRT Bound for $k = 3$, $L = 240$)
+## Theorem 3 (Exact 3D Zsigmondy–CRT Bound for $k = 3$, $L = 2{,}520$)
 
 For $k = 3$ ($P_3 = 30$),
-$$B_3(X) \le 2.83574\,(\ln X)^3 + O\big((\ln X)^2\big)$$
-(eliminating **30.49%** of all $5$-smooth centres $2^a 3^b 5^c$ unconditionally, vs. simplex constant $\frac{5}{\ln 2 \ln 3 \ln 5} \approx 4.07968$).
+$$B_3(X) \le 2.34411\,(\ln X)^3 + O\big((\ln X)^2\big)$$
+(eliminating **42.54%** of all $5$-smooth centres $2^a 3^b 5^c$ unconditionally, vs. simplex constant $\frac{5}{\ln 2 \ln 3 \ln 5} \approx 4.07968$).
 
 **Proof.**
-Restrict to $(a_1, a_2, a_3) \in \mathbb{Z}_{\ge 2}^3$ (boundary $O((\ln X)^2)$). Fix $L = 240 = 2^4 \cdot 3 \cdot 5$ and $\mathcal{Q}_3 = \{7, 11, 13, 17, 31, 41, 61, 241\}$ (all primes $q \in [7, 200{,}000]$ with $\operatorname{ord}_q(p_i) \mid 240$). Over the $14$ offsets $\{\pm 6, \pm 10, \pm 12, \pm 15, \pm 18, \pm 20, \pm 24\}$ (each divisible by $2$ primes of $\{2, 3, 5\}$), mark $t$ as killed ($\omega(c+t) \ge 4$) if at least $2$ distinct primes in $\mathcal{Q}_3$ divide $c+t$, or by Zsigmondy/square factorization on $s_1 = 15, s_2 = 10, s_3 = 6$ for $r = 2$ (kills $-s_j$) and $r \in \{3, 5\}$ (kills $\pm s_j$).
+Restrict to $(a_1, a_2, a_3) \in \mathbb{Z}_{\ge 2}^3$ (boundary $O((\ln X)^2)$). Fix $L = 2{,}520 = 2^3 \cdot 3^2 \cdot 5 \cdot 7$ and let $\mathcal{Q}_3$ be the $21$ primes $q \in [7, 500{,}000]$ with $\operatorname{ord}_q(p_i) \mid 2{,}520$. Over the $14$ offsets $\{\pm 6, \pm 10, \pm 12, \pm 15, \pm 18, \pm 20, \pm 24\}$ (each divisible by $2$ primes of $\{2, 3, 5\}$), mark $t$ as killed ($\omega(c+t) \ge 4$) if at least $2$ distinct primes in $\mathcal{Q}_3$ divide $c+t$, or by Zsigmondy/square factorization on $s_1 = 15, s_2 = 10, s_3 = 6$ for $r = 2$ (kills $-s_j$) and $r \in \{3, 5, 7\}$ (kills $\pm s_j$).
 
-Exact enumeration in `verify_bounds.py` yields $9{,}746{,}488 / 13{,}824{,}000 = 0.70504109\ldots$ surviving classes mod $240$. Multiplying by the CRT-independent tail $\prod_{7 \le r \le 10^5}(1 - 3/r^3) = 0.98588153\ldots$ yields surviving density $\le 0.69508698\ldots$ (**30.49% eliminated**) and $B_3(X) \le 2.835731\,(\ln X)^3 + O((\ln X)^2) < 2.83574\,(\ln X)^3 + O((\ln X)^2)$. $\blacksquare$
+Exact enumeration in `erdos891_crt.rs` (cross-checked to the exact integer against `verify_bounds.py` at $L = 240$: `9,746,488 / 13,824,000`) yields
+$$9{,}245{,}133{,}466 / 16{,}003{,}008{,}000 = 0.57771223\ldots$$
+surviving classes mod $2{,}520$. Multiplying by the CRT-independent tail $\prod_{11 \le r \le 10^5}(1 - 3/r^3) = 0.99458048\ldots$ yields surviving density $\le 0.57458131\ldots$ (**42.54% eliminated**) and $B_3(X) \le 2.344107\,(\ln X)^3 + O((\ln X)^2) < 2.34411\,(\ln X)^3 + O((\ln X)^2)$. $\blacksquare$
 
 ---
 
-## Theorem 4 (Exact 4D Zsigmondy–CRT Bound for $k = 4$, $L = 60$)
+## Theorem 4 (Exact 4D Zsigmondy–CRT Bound for $k = 4$, $L = 240$)
 
 For $k = 4$ ($P_4 = 210$),
-$$B_4(X) \le 3.28330\,(\ln X)^4 + O\big((\ln X)^3\big)$$
-(eliminating **10.51%** of all $7$-smooth centres $2^a 3^b 5^c 7^d$ unconditionally, vs. simplex constant $\frac{210}{24 \ln 2 \ln 3 \ln 5 \ln 7} \approx 3.66894$).
+$$B_4(X) \le 2.92686\,(\ln X)^4 + O\big((\ln X)^3\big)$$
+(eliminating **20.23%** of all $7$-smooth centres $2^a 3^b 5^c 7^d$ unconditionally, vs. simplex constant $\frac{210}{24 \ln 2 \ln 3 \ln 5 \ln 7} \approx 3.66894$).
 
 **Proof.**
-Restrict to $(a_1, a_2, a_3, a_4) \in \mathbb{Z}_{\ge 2}^4$ (boundary $O((\ln X)^3)$). Fix $L = 60 = 2^2 \cdot 3 \cdot 5$ and $\mathcal{Q}_4 = \{11, 13, 31, 61\}$ (all primes $q \in [11, 200{,}000]$ with $\operatorname{ord}_q(p_i) \mid 60$). Over all $26$ offsets in $[-(209), 209]$ divisible by $3$ primes of $\{2, 3, 5, 7\}$ (multiples of $s_1 = 105, s_2 = 70, s_3 = 42, s_4 = 30$), mark $t$ as killed ($\omega(c+t) \ge 5$) if at least $2$ distinct primes in $\mathcal{Q}_4$ divide $c+t$, or by Zsigmondy/square factorization on $s_1, s_2, s_3, s_4$ for $r = 2$ (kills $-s_j$) and $r \in \{3, 5\}$ (kills $\pm s_j$).
+Restrict to $(a_1, a_2, a_3, a_4) \in \mathbb{Z}_{\ge 2}^4$ (boundary $O((\ln X)^3)$). Fix $L = 240 = 2^4 \cdot 3 \cdot 5$ and let $\mathcal{Q}_4$ be the $7$ primes $q \in [11, 500{,}000]$ with $\operatorname{ord}_q(p_i) \mid 240$. Over all $26$ offsets in $[-209, 209]$ divisible by $3$ primes of $\{2, 3, 5, 7\}$ (multiples of $s_1 = 105, s_2 = 70, s_3 = 42, s_4 = 30$), mark $t$ as killed ($\omega(c+t) \ge 5$) if at least $2$ distinct primes in $\mathcal{Q}_4$ divide $c+t$, or by Zsigmondy/square factorization on $s_1, s_2, s_3, s_4$ for $r = 2$ (kills $-s_j$) and $r \in \{3, 5\}$ (kills $\pm s_j$).
 
-Exact enumeration in `verify_bounds.py` yields $11{,}623{,}180 / 12{,}960{,}000 = 0.89685031\ldots$ surviving classes mod $60$. Multiplying by the CRT-independent tail $\prod_{7 \le r \le 10^5}(1 - 4/r^4) = 0.99781112\ldots$ yields surviving density $\le 0.89488721\ldots$ (**10.51% eliminated**) and $B_4(X) \le 3.283291\,(\ln X)^4 + O((\ln X)^3) < 3.28330\,(\ln X)^4 + O((\ln X)^3)$. $\blacksquare$
+Exact enumeration in `erdos891_crt.rs` (cross-checked to the exact integer against `verify_bounds.py` at $L = 60$: `11,623,180 / 12,960,000`) yields
+$$2{,}652{,}509{,}064 / 3{,}317{,}760{,}000 = 0.79948793\ldots$$
+surviving classes mod $240$. Multiplying by the CRT-independent tail $\prod_{7 \le r \le 10^5}(1 - 4/r^4) = 0.99781112\ldots$ yields surviving density $\le 0.79773794\ldots$ (**20.23% eliminated**) and $B_4(X) \le 2.926856\,(\ln X)^4 + O((\ln X)^3) < 2.92686\,(\ln X)^4 + O((\ln X)^3)$. $\blacksquare$
 
 ---
 
