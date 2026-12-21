@@ -8,7 +8,7 @@ For a positive integer $m$, let $\omega(m)$ denote the number of **distinct** pr
 $$\omega(x) \le k \qquad \text{for every } x \in [n, n + P_k),$$
 and let $B_k(X) = \#\{1 \le n \le X : n \text{ is a bad start for } k\}$.
 
-Erdős Problem #891 asks whether $B_k(X) = O_k(1)$ for every $k \ge 2$. The full conjecture remains **open**. This document proves unconditional upper bounds on $B_k(X)$ for **every** $k \ge 2$, explicit multi-dimensional Zsigmondy–CRT bounds for $k = 2, 3, 4$, and describes certified multi-core sweeps for $k = 2, 3, 4, 5, 6$.
+Erdős Problem #891 asks whether $B_k(X) = O_k(1)$ for every $k \ge 2$. The full conjecture remains **open**. This document proves unconditional upper bounds on $B_k(X)$ for **every** $k \ge 2$, explicit multi-dimensional Zsigmondy–CRT bounds for $k = 2, 3, 4, 5$, and describes certified multi-core sweeps for $k = 2, 3, 4, 5, 6$. Section "Improved Runs" records the sharper constants certified on 2026-12-21; `FRONT_A_891.md` (same directory) contains the $k=2$ reduction $B_2(X) \le D(X) + 5\,M(X+5) \le M_{+1}(X) + 5\,M(X+5)$ toward the $o((\ln X)^2)$ question, and `FRONT_C_891.md` assesses Lean 4 formalization feasibility.
 
 ---
 
@@ -109,6 +109,45 @@ surviving classes mod $240$. Multiplying by the CRT-independent tail $\prod_{7 \
 
 ---
 
+## Theorem 5 (Exact 5D Zsigmondy–CRT Bound for $k = 5$, $L = 144$)
+
+For $k = 5$ ($P_5 = 2310$),
+$$B_5(X) \le 2.891734\,(\ln X)^5 + O\big((\ln X)^4\big)$$
+(eliminating **14.09%** of all $11$-smooth centres $2^a 3^b 5^c 7^d 11^e$ unconditionally, vs. simplex constant $\frac{2310}{120 \ln 2 \ln 3 \ln 5 \ln 7 \ln 11} \approx 3.366151$).
+
+**Proof.**
+Restrict to $(a_1, a_2, a_3, a_4, a_5) \in \mathbb{Z}_{\ge 2}^5$ (boundary contributes $O((\ln X)^4)$). Fix $L = 144 = 2^4 \cdot 3^2$ and let $\mathcal{Q}_5$ be the $5$ primes $q \in [13, 500{,}000]$ with $\operatorname{ord}_q(p_i) \mid 144$ for all $i \le 5$, namely $\{13, 17, 19, 37, 73\}$. Over all $46$ offsets $t = \pm s_j m$ with $s_j = P_5/p_j \in \{1155, 770, 462, 330, 210\}$ and $s_j m < 2310$ (each $t$ divisible by $4$ primes of $P_5$), mark $t$ as killed ($\omega(c+t) \ge 6$) if:
+- **CRT:** at least $2$ distinct primes in $\mathcal{Q}_5$ divide $c + t$ (then $\omega(c+t) \ge 4 + 2 = 6$);
+- **Zsigmondy, $r = 2$** ($L$ even): $a_j$ even and $a_i$ odd for $i \ne j$ kills $-s_j$: writing $c - s_j = s_j(u^2 - 1)$ with $u = p_j^{a_j/2}\prod_{i \ne j} p_i^{(a_i-1)/2} \ge P_5$ divisible by every prime of $P_5$, the factors $u - 1$ and $u + 1$ are coprime, $> 1$, and coprime to $P_5$, giving $2$ new primes. ($c + s_j = s_j(u^2 + 1)$ guarantees only one new prime, hence is *not* killed.)
+- **Zsigmondy, odd $r \mid L$** (here $r = 3$): $a_j \equiv 0 \pmod r$ and $a_i \equiv 1 \pmod r$ for $i \ne j$ kills $\pm s_j$: $c \mp s_j = s_j(w^r \mp 1)$ with $w = p_j^{a_j/r}\prod_{i\ne j} p_i^{(a_i-1)/r} \ge P_5$ divisible by $P_5$; Zsigmondy on $w^r - 1$ (no exception: $r \ge 3$ prime) and — $r$ odd, via $w^{2r} - 1$ — on $w^r + 1$ give $2$ new primes in each.
+
+Exact enumeration in `erdos891_crt.rs` (mode `k5 144`; the engine is cross-checked against the independent full-grid Python reference `verify_k5_ref.py` on five small configurations via mode `k5verify`, all exact-integer matches) yields
+$$53{,}294{,}729{,}472 / 61{,}917{,}364{,}224 = 0.86073963\ldots$$
+surviving classes mod $144^5$. Multiplying by the CRT-independent tail $\prod_{3 \le r \le 10^5,\; r \nmid 144}(1 - 5/r^5) = 0.99805162\ldots$ yields surviving density $\le 0.85906259\ldots$ (**14.09% eliminated**) and $B_5(X) \le 2.891734\,(\ln X)^5 + O((\ln X)^4)$. $\blacksquare$
+
+---
+
+## Improved Runs (certified 2026-12-21, `erdos891_crt.rs cert891`)
+
+The production configurations below were re-run end-to-end by the certification battery `cert891` (exact survivor counts and coefficients re-asserted; run of 2026-12-21, ~27 min, exit 0). They improve the constants of Theorems 2 and 4 and establish Theorem 5.
+
+| Config | Survivors / total | Surviving density | $B_k$ constant | vs. baseline |
+|---|---|---|---|---|
+| $k=2$, $L=302400$ | 32,389,408,459 / 91,445,760,000 | 0.332993 | $1.311857\,(\ln X)^2$ | |
+| $k=2$, $L=453600$ | 72,389,035,637 / 205,752,960,000 | 0.330767 | $\mathbf{1.303088\,(\ln X)^2}$ | improves Thm 2 ($1.32005$) |
+| $k=4$, $L=360$ | 12,775,159,128 / 16,796,160,000 | 0.758935 | $\mathbf{2.784491\,(\ln X)^4}$ | improves Thm 4 ($2.92686$) |
+| $k=4$, $L=540$ | 67,444,263,774 / 85,030,560,000 | 0.791441 | $2.903751\,(\ln X)^4$ | |
+| $k=5$, $L=120$, req=2 | 23,553,062,720 / 24,883,200,000 | 0.946214 | $3.185101\,(\ln X)^5$ | |
+| $k=5$, $L=144$, req=2 | 53,294,729,472 / 61,917,364,224 | 0.859063 | $\mathbf{2.891734\,(\ln X)^5}$ | Theorem 5 |
+
+Notes:
+- The $k=2$ tails are identical for $L \in \{302400, 453600\}$ ($0.94014713$): both have prime divisors $\{2, 3, 5, 7\}$, so the tail product $\prod_{11 \le r \le 10^5}(1 - 2/r^2)$ is the same.
+- More CRT primes is **not** monotone: for $k=4$, $L=360$ (9 primes) beats $L=540$ (10 primes); the $k=2$ optimum so far is $L = 453600 = 151200 \cdot 3$.
+- The $k=5$ scan covered even $L \le 312$ with 4–6 CRT primes ($180/240/252/288 \to 6$ primes, infeasible; $144/216/300/312 \to 5$; $120/72/108/156 \to 4$); $L = 144$ with $\{13, 17, 19, 37, 73\}$ is the empirical optimum.
+- Regression asserts unchanged and passing: `verify` ($k=2$ $L=15120$: 85,823,472/228,614,400; $k=3$ $L=240$: 9,746,488/13,824,000; $k=4$ $L=60$: 11,623,180/12,960,000) and `k5verify` (5 small configs vs. `verify_k5_ref.py`).
+
+---
+
 ## Computational Verification Methodology ($k = 2\dots 6$)
 
 By Lemma 1, to verify all $n \le X - P_k$ it suffices to test all $p_k$-smooth multiples $c = p_1^{a_1} \cdots p_k^{a_k} \le X$ of $P_k$. In `verify_sweep_891.py`:
@@ -116,7 +155,7 @@ By Lemma 1, to verify all $n \le X - P_k$ it suffices to test all $p_k$-smooth m
 1. **Window pruning:** Maintain the largest valid interval $[\text{lo}, \text{hi}] \subseteq [c - P_k + 1, c + P_k - 1]$ containing $c$, shrinking immediately upon finding $\omega(c + t) > k$ and aborting once $\text{hi} - \text{lo} + 1 < P_k$.
 2. **Optimal offset ordering:** Test offsets sharing the most prime factors with $P_k$ first (breaking ties by $|t|$).
 3. **Factoring-free prime-power test:** After stripping primes $\le 5{,}000$, whenever $k - 1$ distinct prime factors have been found, $\omega(c + t) > k$ iff the cofactor $q$ is neither $1$ nor a prime power $r^e$. Miller–Rabin plus exact integer $e$-th root checks (for prime $e \le \operatorname{bit\_length}(q)//12 + 1$) certify composite non-perfect-powers immediately without Pollard–Rho.
-4. **Primality rigor:** Testing the first 20 prime bases (up to $71$) is **100% deterministic** below $3{,}317{,}044{,}064{,}679{,}887{,}385{,}961{,}981 \approx 3.317 \times 10^{24}$ (Sorenson & Webster, 2017; arXiv:1509.00864). Thus $k = 4$ ($10^{24}$), $k = 5$ ($10^{16}$), and $k = 6$ ($10^{12}$) are **100% deterministic**; $k = 2$ ($10^{300}$) and $k = 3$ ($10^{40}$) are deterministic below $3.317 \times 10^{24}$ and rely on a fixed 20-base probable-prime test above (zero false composites, so any extraordinarily rare strong pseudoprime could only produce a spurious bad start, never hide a true one).
+4. **Primality rigor:** The first 13 prime bases (up to $41$) are **100% deterministic** below $\psi_{13} = 3{,}317{,}044{,}064{,}679{,}887{,}385{,}961{,}981 \approx 3.317 \times 10^{24}$ (Theorem 1.1 of Sorenson & Webster, 2017; arXiv:1509.00864); the code uses the first 20 bases (up to $71$), which is strictly stronger. Thus $k = 4$ ($10^{24}$), $k = 5$ ($10^{16}$), and $k = 6$ ($10^{12}$) are **100% deterministic**; $k = 2$ ($10^{300}$) and $k = 3$ ($10^{40}$) are deterministic below $3.317 \times 10^{24}$ and rely on a fixed 20-base probable-prime test above (zero false composites, so any extraordinarily rare strong pseudoprime could only produce a spurious bad start, never hide a true one).
 5. **Independent brute-force audit:** `audit_brute_force.py` independently sieves $\omega(x)$ for every integer up to $10^4$ ($k=2$), $1.5\times 10^4$ ($k=3$), and $6\times 10^4$ ($k=4$) without smooth-centre reduction, matching `verify_sweep_891.py` identically (`69`, `464`, `4,575` bad starts), and directly certifies all five final bad starts (`4,372`, `8,615`, `50,841`, `207,900`, `2,404,710`).
 
 ---
@@ -126,6 +165,8 @@ By Lemma 1, to verify all $n \le X - P_k$ it suffices to test all $p_k$-smooth m
 Empirical evaluation over $[3, 200] \times [2, 200]$ with all primes $q \le Q$ shows the surviving fraction of $3$-smooth centres dropping rapidly toward $0$: `72.46%` ($Q = 50$), `45.98%` ($Q = 200$), `27.02%` ($Q = 1000$), and **`16.52%` ($Q = 5000$, 83.48% eliminated)**.
 
 In a second-moment approach over primes $q \equiv 3 \pmod 4$ with $(q-1)/2$ free of odd prime factors $\le D$, a naive bound via $\gcd((q_1-1)/2, (q_2-1)/2)$ diverges because $\sum 1/p = \infty$. However, because $c = 2^a 3^b$ has **two** independent generators, the $p$-Sylow projection of $(a, b) \mapsto (4^a 9^b \bmod q_1, 4^a 9^b \bmod q_2)$ into $\mathbb{F}_p^2$ only loses rank when the discrete-log ratios $\lambda(q_1, p) = \log_4(9) \in \mathbb{P}^1(\mathbb{F}_p)$ and $\lambda(q_2, p)$ coincide—giving excess contribution $\sum_{p > D} O(1/p^2) = O(1/D) \to 0$. Empirically at $Q = 10^5, D = 23$, this exact 2-generator correlation ratio is `0.01445` (vs. `0.4848` crude). Turning this into an unconditional proof requires uniform control of colliding pairs $(q_1, q_2)$ for medium primes $p$ without GRH.
+
+**Complementary route (2026-12-21, audit-corrected).** `FRONT_A_891.md` proves the unconditional reductions $B_2(X) \le D(X) + 5\,M(X+5) \le M_{+1}(X) + 5\,M(X+5)$, where $M(Y)$ (resp. $M_{+1}(Y)$) counts $3$-smooth centres $c = 2^a 3^b \le Y$ with $\omega(c-1) \le 2$ (resp. $\omega(c+1) \le 2$); hence $(S_{-1}) \land (S_{+1})$ (or $(S_{-1}) \land D(X)=o((\ln X)^2)$) implies $B_2(X) = o((\ln X)^2)$. Empirical data over centres up to $10^{18}$ ($M/$centres $= 0.52, 0.44, 0.39$ at $10^{12}, 10^{15}, 10^{18}$) supports $(S_{-1})$, but GRH provides no leverage on it (the gap is documented in §6 of that file). `FRONT_C_891.md` assesses Lean 4 formalization feasibility: the combinatorial core is easy; Zsigmondy (absent from mathlib) and the 22-billion-cell exact enumerations are the bottlenecks.
 
 ---
 

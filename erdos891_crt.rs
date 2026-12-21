@@ -718,6 +718,277 @@ fn run_k4(L: usize, q_bound: usize, r_max: usize, threads: usize) -> (u128, u128
     (total_surv, total_cells, coeff)
 }
 
+// ---------- k = 5 (P_5 = 2310, 5D line-resident per (a,b,c,d)) ----------
+//
+// Mathematics (generalizes Theorems 2-4 verbatim, proof in PROOF.md Theorem 5):
+//   * 46 offsets +-s*m, s in {1155, 770, 462, 330, 210} = P_5/p, s*m < 2310;
+//     each t = +-s_j*m satisfies omega(gcd(t, P_5)) >= 4, so s_j | c+t carries
+//     4 primes of P_5 and 2 distinct CRT primes q >= 13 dividing c+t are NEW:
+//     omega(c+t) >= 4 + 2 = 6 = k+1  ->  offset killed, req = 2;
+//   * Zsigmondy r=2 (L even): exp_j even, all other exps odd  =>  c - s_j =
+//     s_j(u^2 - 1) with u >= P_5, all P_5-primes dividing u  =>  omega >= 4+2;
+//     kills -s_j only (c + s_j = s_j(u^2+1) guarantees only ONE new prime);
+//   * Zsigmondy odd r | L: exp_j = 0, others = 1 (mod r)  =>  c -+ s_j =
+//     s_j(w^r -+ 1), w >= P_5, Zsigmondy on w^r - 1 and (r odd) w^r + 1 via
+//     w^{2r} - 1  =>  omega >= 4+2 each; kills BOTH +-s_j.
+// Boundary a_i = 1 centres contribute O((ln X)^4) and are excluded (as in
+// Theorems 2-4). Tail: prod_{r >= 3, r | L} (1 - 5/r^5), as in Theorem 1.
+
+struct K5PrimeTable {
+    ord2: usize,
+    ord3: usize,
+    ord5: usize,
+    ord7: usize,
+    ord11: usize,
+    // For each ((r2,r3,r5,r7), t_idx) -> first e in 0..ord11 with
+    // 2^r2 * 3^r3 * 5^r5 * 7^r7 * 11^e == -t (mod q), or usize::MAX if none.
+    first_e: Vec<usize>,
+}
+
+#[allow(non_snake_case)]
+fn build_k5_tables(L: usize, q_bound: usize, offsets: &[i64]) -> (Vec<usize>, Vec<K5PrimeTable>) {
+    let primes = sieve_primes(q_bound);
+    let nt = offsets.len();
+    let mut qs = Vec::new();
+    let mut tables = Vec::new();
+    for &q in &primes {
+        if q < 13 {
+            continue;
+        }
+        let qm = q as u128;
+        if mod_pow(2, L as u128, qm) != 1
+            || mod_pow(3, L as u128, qm) != 1
+            || mod_pow(5, L as u128, qm) != 1
+            || mod_pow(7, L as u128, qm) != 1
+            || mod_pow(11, L as u128, qm) != 1
+        {
+            continue;
+        }
+        let ord2 = mult_order(2, q);
+        let ord3 = mult_order(3, q);
+        let ord5 = mult_order(5, q);
+        let ord7 = mult_order(7, q);
+        let ord11 = mult_order(11, q);
+        let mut map11 = vec![usize::MAX; q];
+        let mut cur11 = 1u128;
+        for e in 0..ord11 {
+            map11[cur11 as usize] = e;
+            cur11 = (cur11 * 11) % qm;
+        }
+        let mut first_e = vec![usize::MAX; nt * ord2 * ord3 * ord5 * ord7];
+        let mut cur2 = 1u128;
+        for r2 in 0..ord2 {
+            let mut cur3 = 1u128;
+            for r3 in 0..ord3 {
+                let mut cur5 = 1u128;
+                for r5 in 0..ord5 {
+                    let mut cur7 = 1u128;
+                    for r7 in 0..ord7 {
+                        let prod = ((cur2 * cur3 % qm) * cur5 % qm) * cur7 % qm;
+                        let inv = mod_inv(prod, qm);
+                        let base_idx = (((r2 * ord3 + r3) * ord5 + r5) * ord7 + r7) * nt;
+                        for (ti, &t) in offsets.iter().enumerate() {
+                            let target = (((-t).rem_euclid(q as i64)) as u128) % qm;
+                            first_e[base_idx + ti] = map11[((target * inv) % qm) as usize];
+                        }
+                        cur7 = (cur7 * 7) % qm;
+                    }
+                    cur5 = (cur5 * 5) % qm;
+                }
+                cur3 = (cur3 * 3) % qm;
+            }
+            cur2 = (cur2 * 2) % qm;
+        }
+        qs.push(q);
+        tables.push(K5PrimeTable {
+            ord2,
+            ord3,
+            ord5,
+            ord7,
+            ord11,
+            first_e,
+        });
+    }
+    (qs, tables)
+}
+
+// Same as minimal_windows but u64 masks (46 offsets need bits 0..45).
+#[allow(non_snake_case)]
+fn minimal_windows64(P: i64, offsets: &[i64]) -> Vec<u64> {
+    let mut wms = Vec::new();
+    for n in -(P - 1)..=0 {
+        let hi = n + P - 1;
+        let mut wm = 0u64;
+        for (ti, &t) in offsets.iter().enumerate() {
+            if n <= t && t <= hi {
+                wm |= 1u64 << ti;
+            }
+        }
+        wms.push(wm);
+    }
+    wms.sort_unstable();
+    wms.dedup();
+    wms.iter()
+        .copied()
+        .filter(|&m| !wms.iter().any(|&o| o != m && (m & o) == o))
+        .collect()
+}
+
+#[allow(non_snake_case)]
+fn run_k5(L: usize, q_bound: usize, r_max: usize, threads: usize, req: usize) -> (u128, u128, f64) {
+    let t0 = Instant::now();
+    let all_primes = sieve_primes(r_max);
+    let odd_r = odd_divisors_of_L(L, &all_primes);
+    let mut offsets: Vec<i64> = Vec::new();
+    for &s in &[1155i64, 770, 462, 330, 210] {
+        let mut m = 1i64;
+        while s * m < 2310 {
+            offsets.push(s * m);
+            offsets.push(-s * m);
+            m += 1;
+        }
+    }
+    offsets.sort_unstable();
+    offsets.dedup();
+    assert_eq!(offsets.len(), 46);
+    let idx_of = |val: i64| offsets.iter().position(|&x| x == val).unwrap();
+    let bm = [idx_of(-1155), idx_of(-770), idx_of(-462), idx_of(-330), idx_of(-210)];
+    let bp = [idx_of(1155), idx_of(770), idx_of(462), idx_of(330), idx_of(210)];
+    let (qs, tables) = build_k5_tables(L, q_bound, &offsets);
+    let win_masks = minimal_windows64(2310, &offsets);
+    let nt = offsets.len();
+    assert!(nt <= 64);
+
+    let next_a = AtomicUsize::new(0);
+    let total_surv: u128 = thread::scope(|s| {
+        let mut handles = Vec::with_capacity(threads);
+        for _ in 0..threads {
+            let next_a = &next_a;
+            let tables = &tables;
+            let odd_r = &odd_r;
+            let win_masks = &win_masks;
+            handles.push(s.spawn(move || {
+                let mut killed = vec![0u64; L];
+                let mut hits = vec![0u8; L];
+                let mut local_surv = 0u128;
+                loop {
+                    let a = next_a.fetch_add(1, Ordering::Relaxed);
+                    if a >= L {
+                        break;
+                    }
+                    for b in 0..L {
+                        for c in 0..L {
+                            for d in 0..L {
+                                killed.fill(0);
+                                // Zsigmondy r=2 (kills -s_j only) and odd r | L (kills +-s_j)
+                                for j in 0..5 {
+                                    let tgt = [
+                                        if j == 0 { 0 } else { 1 },
+                                        if j == 1 { 0 } else { 1 },
+                                        if j == 2 { 0 } else { 1 },
+                                        if j == 3 { 0 } else { 1 },
+                                        if j == 4 { 0 } else { 1 },
+                                    ];
+                                    if L % 2 == 0
+                                        && a % 2 == tgt[0]
+                                        && b % 2 == tgt[1]
+                                        && c % 2 == tgt[2]
+                                        && d % 2 == tgt[3]
+                                    {
+                                        let bit = 1u64 << bm[j];
+                                        let mut e = tgt[4];
+                                        while e < L {
+                                            killed[e] |= bit;
+                                            e += 2;
+                                        }
+                                    }
+                                    for &r in odd_r {
+                                        if a % r == tgt[0]
+                                            && b % r == tgt[1]
+                                            && c % r == tgt[2]
+                                            && d % r == tgt[3]
+                                        {
+                                            let bit = (1u64 << bm[j]) | (1u64 << bp[j]);
+                                            let mut e = tgt[4];
+                                            while e < L {
+                                                killed[e] |= bit;
+                                                e += r;
+                                            }
+                                        }
+                                    }
+                                }
+                                // CRT kills on line (a,b,c,d)
+                                for ti in 0..nt {
+                                    let bit = 1u64 << ti;
+                                    hits.fill(0);
+                                    for tab in tables {
+                                        let r2 = a % tab.ord2;
+                                        let r3 = b % tab.ord3;
+                                        let r5 = c % tab.ord5;
+                                        let r7 = d % tab.ord7;
+                                        let e0 = tab.first_e
+                                            [(((r2 * tab.ord3 + r3) * tab.ord5 + r5)
+                                                * tab.ord7
+                                                + r7)
+                                                * nt
+                                                + ti];
+                                        if e0 != usize::MAX {
+                                            let step = tab.ord11;
+                                            let mut e = e0;
+                                            while e < L {
+                                                hits[e] += 1;
+                                                e += step;
+                                            }
+                                        }
+                                    }
+                                    for e in 0..L {
+                                        if usize::from(hits[e]) >= req {
+                                            killed[e] |= bit;
+                                        }
+                                    }
+                                }
+                                for &km in &killed {
+                                    if win_masks.iter().any(|&wm| (km & wm) == 0) {
+                                        local_surv += 1;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                local_surv
+            }));
+        }
+        handles.into_iter().map(|h| h.join().unwrap()).sum()
+    });
+
+    let total_cells = (L as u128).pow(5);
+    let frac = (total_surv as f64) / (total_cells as f64);
+    let mut tail = 1.0f64;
+    for &r in &all_primes {
+        if r >= 3 && L % r != 0 {
+            let rf = r as f64;
+            tail *= 1.0 - 5.0 / (rf * rf * rf * rf * rf);
+        }
+    }
+    let total_frac = frac * tail;
+    let naive = 2310.0
+        / (120.0
+            * 2.0f64.ln()
+            * 3.0f64.ln()
+            * 5.0f64.ln()
+            * 7.0f64.ln()
+            * 11.0f64.ln());
+    let coeff = naive * total_frac;
+    let dt = t0.elapsed().as_secs_f64();
+    println!(
+        "k=5 L={:>4} req={} | qs={:?} | odd_r={:?} | surv={}/{} = {:.8} | tail={:.8} | TOTAL<={:.8} (elim={:.2}%) | B_5<={:.6}*(ln X)^5 [{:.2}s]",
+        L, req, qs, odd_r, total_surv, total_cells, frac, tail, total_frac,
+        (1.0 - total_frac) * 100.0, coeff, dt
+    );
+    (total_surv, total_cells, coeff)
+}
+
 fn main() {
     let args: Vec<String> = env::args().collect();
     let mode = args.get(1).map(|s| s.as_str()).unwrap_or("verify");
@@ -750,6 +1021,86 @@ fn main() {
             run_k4(180, 500_000, 100_000, threads);
             run_k4(240, 500_000, 100_000, threads);
         }
-        _ => eprintln!("Usage: erdos891_crt [verify|push]"),
+        // ---- k = 5 cross-check vs verify_k5_ref.py (independent full-grid Python) ----
+        "k5verify" => {
+            let (s, t, _) = run_k5(12, 200_000, 100_000, threads, 1);
+            assert_eq!((s, t), (39_680, 248_832), "k5 L=12 req=1");
+            let (s, t, _) = run_k5(12, 200_000, 100_000, threads, 2);
+            assert_eq!((s, t), (243_712, 248_832), "k5 L=12 req=2");
+            let (s, t, _) = run_k5(18, 200_000, 100_000, threads, 2);
+            assert_eq!((s, t), (1_850_688, 1_889_568), "k5 L=18 req=2");
+            let (s, t, _) = run_k5(24, 200_000, 100_000, threads, 1);
+            assert_eq!((s, t), (1_269_760, 7_962_624), "k5 L=24 req=1");
+            let (s, t, _) = run_k5(24, 200_000, 100_000, threads, 2);
+            assert_eq!((s, t), (7_798_784, 7_962_624), "k5 L=24 req=2");
+            println!("*** K=5: RUST == PYTHON REFERENCE ON ALL 5 CONFIGS ***");
+        }
+        // ---- production k = 5 run: k5 <L> ----
+        "k5" => {
+            let l: usize = args
+                .get(2)
+                .and_then(|s| s.parse().ok())
+                .expect("usage: k5 <L> (even L >= 2)");
+            assert!(l >= 2 && l % 2 == 0, "k5 L must be even");
+            let (s, t, _) = run_k5(l, 500_000, 100_000, threads, 2);
+            assert_eq!(t, (l as u128).pow(5), "k5 total cells");
+            println!("k=5 L={} OK: survivors {} ({:.4}%)", l, s, 100.0 * s as f64 / t as f64);
+        }
+        // ---- production k = 2 runs: k2big <L>... (e.g. 302400, 453600) ----
+        "k2big" => {
+            let l: usize = args
+                .get(2)
+                .and_then(|s| s.parse().ok())
+                .expect("usage: k2big <L>...");
+            let (s, t, _) = run_k2(l, 500_000, 100_000, threads);
+            assert_eq!(t, (l as u128).pow(2), "k2 total cells");
+            println!("k=2 L={} OK: survivors {} ({:.4}%)", l, s, 100.0 * s as f64 / t as f64);
+        }
+        // ---- production k = 4 runs: k4x <L>... (e.g. 360, 540, 720) ----
+        "k4x" => {
+            for a in args.iter().skip(2) {
+                let l: usize = a.parse().expect("usage: k4x <L>...");
+                let (s, t, _) = run_k4(l, 500_000, 100_000, threads);
+                assert_eq!(t, (l as u128).pow(4), "k4 total cells");
+                println!("k=4 L={} OK: survivors {} ({:.4}%)", l, s, 100.0 * s as f64 / t as f64);
+            }
+        }
+        // ---- production certification battery: cert891 ----
+        // Re-runs the six production configurations recorded in QWEN_NOTES_891.md
+        // (runs of 2026-12-20) and asserts the EXACT survivor counts plus the
+        // B_k coefficients.  naive constants:
+        //   k=2: 3/(ln2 ln3)              = 3.939590
+        //   k=4: 210/(24 ln2 ln3 ln5 ln7) = 3.668940
+        //   k=5: 2310/(120 ln2..ln11)     = 3.366151
+        "cert891" => {
+            // k = 4, L = 360 (9 CRT primes, 57s): elim 24.11% -- BEST B_4
+            let (s, t, c) = run_k4(360, 500_000, 100_000, threads);
+            assert_eq!((s, t), (12_775_159_128, 16_796_160_000), "k4 L=360");
+            assert!((c - 2.784491).abs() < 1e-4, "k4 L=360 coeff {}", c);
+            // k = 5, L = 120 (4 CRT primes, req=2, 137s): elim 5.38%
+            let (s, t, c) = run_k5(120, 500_000, 100_000, threads, 2);
+            assert_eq!((s, t), (23_553_062_720, 24_883_200_000), "k5 L=120 req=2");
+            assert!((c - 3.185101).abs() < 1e-4, "k5 L=120 coeff {}", c);
+            // k = 2, L = 302400 (76 CRT primes, 185s): elim 66.70%
+            let (s, t, c) = run_k2(302_400, 500_000, 100_000, threads);
+            assert_eq!((s, t), (32_389_408_459, 91_445_760_000), "k2 L=302400");
+            assert!((c - 1.311857).abs() < 1e-4, "k2 L=302400 coeff {}", c);
+            // k = 4, L = 540 (10 CRT primes, 281s): elim 20.86%
+            let (s, t, c) = run_k4(540, 500_000, 100_000, threads);
+            assert_eq!((s, t), (67_444_263_774, 85_030_560_000), "k4 L=540");
+            assert!((c - 2.903751).abs() < 1e-4, "k4 L=540 coeff {}", c);
+            // k = 5, L = 144 (5 CRT primes, req=2, 396s): elim 14.09% -- BEST B_5
+            let (s, t, c) = run_k5(144, 500_000, 100_000, threads, 2);
+            assert_eq!((s, t), (53_294_729_472, 61_917_364_224), "k5 L=144 req=2");
+            assert!((c - 2.891734).abs() < 1e-4, "k5 L=144 coeff {}", c);
+            // k = 2, L = 453600 (84 CRT primes, 444s): elim 66.92% -- BEST B_2
+            let (s, t, c) = run_k2(453_600, 500_000, 100_000, threads);
+            assert_eq!((s, t), (72_389_035_637, 205_752_960_000), "k2 L=453600");
+            assert!((c - 1.303088).abs() < 1e-4, "k2 L=453600 coeff {}", c);
+            println!("*** CERT891: ALL 6 PRODUCTION CONFIGS REPRODUCED EXACTLY ***");
+        }
+        _ => eprintln!(
+            "Usage: erdos891_crt [verify|push|k5verify|k5 <L>|k2big <L>|k4x <L>...|cert891]"
+        ),
     }
 }

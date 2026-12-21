@@ -2,7 +2,7 @@
 
 A unified **verified partial result** on [Erdős Problem #891](https://www.erdosproblems.com/891), which asks whether for every integer $k \ge 2$ and all sufficiently large $n$, the interval $[n, n + P_k)$ (where $P_k = p_1 p_2 \cdots p_k$ is the $k$-th primorial) contains at least one integer $m$ with $\omega(m) > k$ distinct prime factors.
 
-> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **42+ billion residue classes** in Rust (`k = 2, 3, 4`), and certified multi-core sweeps for `k = 2, 3, 4, 5, 6`.
+> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6`, and a lean-4 feasibility assessment of the formalization (`FRONT_C_891.md`).
 
 ## Summary of Results
 
@@ -15,19 +15,31 @@ A unified **verified partial result** on [Erdős Problem #891](https://www.erdos
   $$B_k(X) \le \left(\prod_{r \ge 3\text{ prime}} \left(1 - \frac{k}{r^k}\right)\right) P_k \cdot \frac{(\ln X)^k}{k! \prod_{i=1}^k \ln p_i} + o_k\big((\ln X)^k\big),$$
   with explicit error term $O_{k, R}((\ln X)^{k-1})$ for any fixed finite cutoff $R \ge 3$.
 
-- **Theorems 2–4 (Exact multi-dimensional Zsigmondy–CRT bounds for $k = 2, 3, 4$).**
+- **Theorems 2–5 (Exact multi-dimensional Zsigmondy–CRT bounds for $k = 2, 3, 4, 5$).**
 
 | $k$ | $P_k$ | Modulus $L$ | Grid size $L^k$ | CRT primes | Naive simplex const. | Proven Zsigmondy–CRT const. | Eliminated | Runtime (12t Rust) |
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **2** | 6 | `151,200` | `22,861,440,000` | 68 | `3.93959` | **`1.32005`** $+ O(\ln X)$ | **66.49%** | `43.20 s` |
 | **3** | 30 | `2,520` | `16,003,008,000` | 21 | `4.07968` | **`2.34411`** $+ O((\ln X)^2)$ | **42.54%** | `49.64 s` |
 | **4** | 210 | `240` | `3,317,760,000` | 7 | `3.66894` | **`2.92686`** $+ O((\ln X)^3)$ | **20.23%** | `10.88 s` |
+| **5** | 2,310 | `144` | `61,917,364,224` | 5 | `3.36615` | **`2.89173`** $+ O((\ln X)^4)$ | **14.09%** | (see `cert891`) |
 
-*(Exact surviving counts: `8,147,919,457 / 22,861,440,000` for $k=2$, `9,245,133,466 / 16,003,008,000` for $k=3$, and `2,652,509,064 / 3,317,760,000` for $k=4$.)*
+*(Exact surviving counts: `8,147,919,457 / 22,861,440,000` for $k=2$, `9,245,133,466 / 16,003,008,000` for $k=3$, `2,652,509,064 / 3,317,760,000` for $k=4$, and `53,294,729,472 / 61,917,364,224` for $k=5$.)*
+
+- **Improved Runs (certified 2026-12-21 by `cert891`, exact counts re-asserted).** Sharper constants for $k=2$ and $k=4$:
+
+| Config | Survivors / total | Surviving density | $B_k$ constant | vs. baseline |
+| ---: | --- | ---: | ---: | --- |
+| $k=2$, $L=302400$ | 32,389,408,459 / 91,445,760,000 | 0.332993 | `1.311857` $\cdot(\ln X)^2$ | |
+| $k=2$, $L=453600$ | 72,389,035,637 / 205,752,960,000 | 0.330767 | **`1.303088`** $\cdot(\ln X)^2$ | improves Thm 2 |
+| $k=4$, $L=360$ | 12,775,159,128 / 16,796,160,000 | 0.758935 | **`2.784491`** $\cdot(\ln X)^4$ | improves Thm 4 |
+| $k=4$, $L=540$ | 67,444,263,774 / 85,030,560,000 | 0.791441 | `2.903751` $\cdot(\ln X)^4$ | |
+| $k=5$, $L=120$, req=2 | 23,553,062,720 / 24,883,200,000 | 0.946214 | `3.185101` $\cdot(\ln X)^5$ | |
+| $k=5$, $L=144$, req=2 | 53,294,729,472 / 61,917,364,224 | 0.859063 | **`2.891734`** $\cdot(\ln X)^5$ | Theorem 5 |
 
 ### 2. Certified Multi-Core Sweeps ($k = 2\dots 6$, `unresolved = 0`)
 
-Primality testing uses the first 20 prime bases (up to $71$), which is **100% deterministic** below $3.317 \times 10^{24}$ (Sorenson & Webster, 2017) and a probable-prime test above (with zero false composites, so it can never silently hide a true bad start).
+Primality testing uses the first 20 prime bases (up to $71$) — strictly stronger than the 13 bases ($\le 41$) that are **100% deterministic** below $\psi_{13} = 3.317 \times 10^{24}$ (Theorem 1.1 of Sorenson & Webster, 2017, arXiv:1509.00864) — and a probable-prime test above (with zero false composites, so it can never silently hide a true bad start).
 
 | $k$ | $P_k$ | Range verified | Smooth centres | Bad starts | Last bad $n$ | Last centre $c$ | Primality rigor |
 | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
@@ -39,24 +51,35 @@ Primality testing uses the first 20 prime bases (up to $71$), which is **100% de
 
 ## Repository Layout
 
-- [`PROOF.md`](PROOF.md) — Complete, self-contained proof of Lemma 1, Theorems 1–4, computational methodology, and research note on the 2-generator second-moment route toward $B_k(X) = o_k((\ln X)^k)$.
-- [`erdos891_crt.rs`](erdos891_crt.rs) — Zero-dependency, L1/L2 cache-resident multi-threaded Rust engine (~420–560× faster than Python; cross-checked to the exact integer against `verify_bounds.py`).
+- [`PROOF.md`](PROOF.md) — Complete, self-contained proof of Lemma 1, Theorems 1–5, the improved-runs section, computational methodology, and research note on the 2-generator second-moment route toward $B_k(X) = o_k((\ln X)^k)$.
+- [`FRONT_A_891.md`](FRONT_A_891.md) — $k=2$ reduction $B_2(X) \le D(X) + 5\,M(X+5) \le M_{+1}(X) + 5\,M(X+5)$ toward $B_2(X) = o((\ln X)^2)$: Lemma A1, Corollary A1b, conditional Theorem A2, empirical data to $10^{18}$, GRH gap analysis, auditor notes.
+- [`FRONT_C_891.md`](FRONT_C_891.md) — Lean 4 + mathlib formalization feasibility: what is easy (Lemma 1, CRT rules, small-$L$ counts), the bottlenecks (Zsigmondy absent from mathlib; 22B+-cell enumerations), and a P0–P6 roadmap with effort estimates.
+- [`erdos891_crt.rs`](erdos891_crt.rs) — Zero-dependency, L1/L2 cache-resident multi-threaded Rust engine (~420–560× faster than Python; cross-checked to the exact integer against `verify_bounds.py`). Modes: `verify` (regression), `push` (Theorems 2–4), `k5verify` ($k=5$ vs. Python reference), `k5 <L>`, `k2big <L>`, `k4x <L>...`, `cert891` (certification battery: re-asserts all 6 production configs exactly).
 - [`verify_bounds.py`](verify_bounds.py) — Independent Python 3.9+ verification of Theorem 1 and smaller moduli (`k=2: 15,120`, `k=3: 240`, `k=4: 60`), used to cross-check `erdos891_crt.rs`.
+- [`verify_k5_ref.py`](verify_k5_ref.py) — Independent full-grid Python reference for $k=5$; its expected counts are baked into the `k5verify` asserts (Rust == Python on 5 configs).
 - [`verify_sweep_891.py`](verify_sweep_891.py) — Multi-core sweep script reproducing the $k = 2\dots 6$ table above (`unresolved = 0`).
 - [`audit_brute_force.py`](audit_brute_force.py) — Independent brute-force $\omega(x)$ sieve audit for $k = 2, 3, 4$, plus direct certificates for all five final bad starts.
 
 ## Reproduction
 
 ```bash
-# 1. Compile and run the zero-dependency Rust CRT+Zsigmondy engine (~105s for push)
+# 1. Compile and run the zero-dependency Rust CRT+Zsigmondy engine
 rustc -O -C target-cpu=native erdos891_crt.rs -o erdos891_crt
-./erdos891_crt verify    # exact match with Python in ~0.6s
-./erdos891_crt push      # full Theorems 2-4 (42.2B cells in ~104s on 12 threads)
+./erdos891_crt verify      # regression: exact match with Python on Theorems 2-4 (0.6s)
+./erdos891_crt push        # full Theorems 2-4 (42.2B cells in ~104s on 12 threads)
+./erdos891_crt k5verify    # k=5 vs independent Python reference (5 configs)
+./erdos891_crt k5 144      # Theorem 5 production run (61.9B cells)
+./erdos891_crt k2big 453600   # improved k=2 run (205.8B cells)
+./erdos891_crt k4x 360 540    # improved k=4 runs
+./erdos891_crt cert891     # certification battery: all 6 production configs (~27 min)
 
 # 2. Independent Python cross-checks and brute-force audit (stdlib only)
 python3 audit_brute_force.py
 python3 verify_bounds.py --quick
 python3 verify_sweep_891.py
+
+# 3. Front A battery (reduction B_2 <= D + 5 M(X+5), empirical (S_-1) data; ~3s)
+python3 ../scripts/verify_frontA.py
 ```
 
 ## License

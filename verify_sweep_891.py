@@ -31,7 +31,9 @@ SMALL_EXP_PRIMES = sieve_primes(400)
 
 
 def is_probable_prime(n: int) -> bool:
-    """Miller-Rabin with the first 20 prime bases (deterministic < 3.317e24)."""
+    """Miller-Rabin with the first 20 prime bases (2..71). The first 13 bases
+    (<= 41) are already deterministic below psi_13 = 3317044064679887385961981
+    (arXiv:1509.00864, Theorem 1.1); 20 bases are strictly stronger."""
     if n < 2:
         return False
     for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
