@@ -59,7 +59,7 @@ Theorem 2 asserts $B_2 \le 1.32005 (\ln X)^2$ via the *exact* count of survivors
 
 ### C.2.3 The analytic side (Front A's $o((\ln X)^2)$)
 
-Even *if* $M(X) = o((\ln X)^2)$ were proven, the reduction $B_2 \le 6 M(X+6)$ is pure combinatorics (easy). The hard part is the analytic input:
+Even *if* $(S_{-1}) \land (S_{+1})$ were proven, the reduction $B_2(X) \le D(X) + 5M(X+5) \le M_{+1}(X) + 5M(X+5)$ is pure combinatorics (easy). The hard part is the analytic input:
 - $M(X)$ counts 3-smooth numbers with $\omega(c-1) \le 2$; the "expected" density argument needs a uniform distribution of $\omega(2^a 3^b - 1)$ over the $469 \cdot 1081 \cdot \ldots$ values — **no such equidistribution theorem exists**, even conditionally (this is a deep open problem about values of $\omega$ at shifted smooth numbers).
 - **Front C verdict on Front A: NOT formalizable as stated.** The honest Lean target is the *conditional* theorem: "assuming the Hardy–Littlewood-type heuristic with error $O((\ln X)^{1-\delta})$, $M(X) = o((\ln X)^2)$" — which requires formalizing the heuristic itself (not standard math).
 
