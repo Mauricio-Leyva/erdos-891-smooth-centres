@@ -105,7 +105,7 @@ of "are there only finitely many primes of the form $2^a 3^b - 1$?" — no, wait
 that question is about $\omega = 1$; finiteness of $M$ would require ruling out
 *both* prime powers and semiprimes $c-1$ beyond a point).
 
-## 5. Evidence for $(S_{-1})$ — NUMERICAL, clearly labelled
+## 5. Evidence for $(S_{-1})$ (and, in §5.4, $(S_{+1})$) — NUMERICAL, clearly labelled
 
 ### 5.1 The 455-fact (unconditional, asserted)
 
@@ -180,6 +180,115 @@ available is the trivial $D(X) \le M_{+1}(X) = O((\ln X)^2)$ (Corollary A1b) —
 could not find a published unconditional bound of the shape $D(X) = o((\ln X)^2)$
 or $D(X) = O(1)$; this is flagged as a gap in §6.
 
+### 5.4 Measurements of $M_{+1}$ and the subgroup diagnostic (added 2026-12-21)
+
+Source: `scripts/measure_Mplus1_891.py` (exact factorisation of every $c+1$ at all
+four heights; full assert chain; writes `results_Mplus1_891.json`) and
+`scripts/omega_plus1_diagnostic.py` (per-prime subgroup diagnostic; log
+`omega_diag_log_p10k.txt` for $p \le 10^4$). Same seeded convention as §5.2
+(`random.seed(891)`) and the same $z$ convention as `verify_frontA.py` A3.
+
+| $X$ | centres | $M_{+1}(X)$ | $M_{+1}/$centres | $N_{+1}$ ($c+1$ prime power) | mean $\omega(c+1)$ | $z$ |
+|---|---|---|---|---|---|---|
+| $10^6$ | 110 | 89 | 0.809 | 39 | 1.85455 | $-1.46$ |
+| $10^{12}$ | 469 | 265 | 0.565 | 80 | 2.49254 | $-3.33$ |
+| $10^{15}$ | 743 | 368 | 0.495 | 111 | 2.67564 | $-4.66$ |
+| $10^{18}$ | 1,081 | 478 | 0.442 | 140 | 2.85754 | $-5.46$ |
+
+**The $\pm 4\sigma$ flag for $c+1$ reflects two effects (not a convention artefact, and not a mysterious tail anomaly).** The
+`verify_frontA.py` convention uses $sd = \sqrt{\text{pred}/n}$, which *is* the
+Erdős–Kac standard deviation ($\mathrm{Var}\,\omega \approx \ln\ln X$); the true
+measured variance at $10^{18}$ ($1.62$, below Poisson) would make the deficit
+against `ln ln X + M - 5/6` look even larger. The diagnostic below explains
+**both** the $c-1$ vs $c+1$ **gap** (small-prime subgroup structure) **and** the
+lower tail contribution relative to $\ln\ln X$ (triangle size distribution of
+3-smooth centres $c \le X$).
+
+**Hard mechanism (deterministic per prime, verified by hard assert).** Let
+$H_p = \langle 2, 3 \rangle \le (\mathbb{Z}/p)^*$. Every centre satisfies
+$c = 2^a 3^b$, so $c \bmod p \in H_p$ always; hence
+$$-1 \notin H_p \;\Longrightarrow\; p \nmid c+1 \quad \text{for every centre } c.$$
+Exhaustive check at $10^{18}$ (1,081 centres, all $p \le 10^4$): the obstructed
+primes $-1 \notin H_p$ are $23, 47, 71, 167, 191, 239, 263, 311, \dots$ —
+**155 primes up to $10^4$** (full list in `omega_diag_log_p10k.txt`) — and the
+hit count $p \mid c+1$ is **exactly 0 for every one of them** (hard assert in
+`omega_plus1_diagnostic.py`; spot check by hand: $p = 23$, $\mathrm{ord}(2) =
+\mathrm{ord}(3) = 11$, so $H_{23}$ is the index-2 subgroup of order 11, which
+cannot contain $-1$). Meanwhile $c-1$ hits those primes at rate $\approx 1/|H_p|
+\approx 2/p$ (e.g. $p = 23$: $100/1081 = 0.0925$ vs $1/11 = 0.0909$).
+
+**Subgroup law (numerical, strong).** If centres equidistribute over $H_p$, then
+$P(p \mid c-1) = 1/|H_p|$ (always, since $1 \in H_p$) and $P(p \mid c+1) =
+1/|H_p|$ if $-1 \in H_p$, else $0$. Measured against this law for all $p \le
+10^4$ (table-sum accounting):
+
+| quantity (mean units, $p \le 10^4$) | random model $\sum 1/p$ | subgroup law | measured |
+|---|---|---|---|
+| $c+1$ | 1.6460 | 1.7616 | 1.7271 |
+| $c-1$ | 1.6460 | 2.1287 | 2.0416 |
+
+Agreement within a few percent (slight negative bias, consistent with only
+1,081 centres sampling $|H_p| \sim p$ classes). The individual per-prime rates
+match $1/|H_p|$ closely across the table (e.g. $p = 5$: 0.2498/0.2507 vs 0.25;
+$p = 7$: 0.1721/0.1619 vs 0.1667; $p = 9931$: $|H| = 3310$, rate $\approx 0$
+for both).
+
+**Gap accounting.** At $10^{18}$: mean $\omega(c-1) - \omega(c+1) = 0.25902$.
+Decomposition into $p \le 10^4$ (table) and $p > 10^4$ (tail): the table part
+contributes $+0.3145$ to the gap (obstruction + index effects), the tail part
+$-0.0554$. **The entire $c-1$ vs $c+1$ gap is small-prime structure.**
+
+**Tail check — resolved by the triangle distribution (audit fix 2026-12-21).**
+An earlier draft compared the measured tails beyond $10^4$ ($1.1304$ for $c+1$,
+$1.0750$ for $c-1$) against $\sum_{10^4 < p \le X} 1/p \approx \ln\ln X - \ln\ln 10^4 = 1.5041$
+and flagged an "unexplained $\approx -0.4$ tail anomaly." That baseline was
+wrong for 3-smooth centres: while uniform integers $m \le X$ cluster near $X$
+(so $\mathbb{E}[\ln\ln m] = \ln\ln X + o(1)$), the points
+$(a\ln 2, b\ln 3)$ with $c = 2^a 3^b \le X$ fill a **2D triangle**, giving
+$\mathbb{E}[\ln c] \approx \frac{2}{3}\ln X$ (`0.6744` measured at $10^{18}$)
+and $\mathbb{E}[\ln\ln c] = \ln\ln X - \tfrac{1}{2} + o(1)$ (`3.2455` measured
+vs $\ln\ln X = 3.7244$, diff **$-0.4789$**). Using the actual centre sizes
+gives the expected tail $\mathbb{E}[\ln\ln c] - \ln\ln 10^4 = 1.0252$ — slightly
+*below* the measured tails ($+0.105$ for $c+1$, $+0.050$ for $c-1$), consistent
+with the subgroup law $1/|H_p| \ge 1/(p-1)$ on primes $p > 10^4$. Combining the
+$p \le 10^4$ subgroup law with the triangle tail matches **both** sequences
+closely at $10^{18}$:
+- $c+1$: $1.7616 + 1.0252 = 2.7868$ vs measured $2.8575$ (diff $+0.071$);
+- $c-1$: $2.1287 + 1.0252 = 3.1539$ vs measured $3.1166$ (diff $-0.037$).
+For $c-1$, the small-prime subgroup excess ($+0.4827$) and the triangle shift
+($-0.4789$) happened to cancel, creating the illusion that $c-1$ matched the
+uniform-AP prediction $\ln\ln X + M - 5/6 = 3.1526$ while $c+1$ looked anomalous.
+
+**Sub-Poisson variance / over-concentration.** At $10^{18}$:
+$\mathrm{Var}\,\omega(c+1) = 1.6226$, $\mathrm{Var}\,\omega(c-1) = 2.1751$,
+versus Poisson values equal to the means ($2.86$, $3.12$); var/mean $= 0.57$ /
+$0.70$. Centres with $\omega \ge 8$: **0** for $c+1$, **13** for $c-1$
+(AP-conditioned Poisson expectation: 16.8). The deterministic obstruction
+removes variance as well as mean on the $+1$ side.
+
+**Implication for $(S_{+1})$ / Thm A2.** $M_{+1}/$centres $= 0.442 > M/$centres
+$= 0.387$ at $10^{18}$: relative to its own (lower) mean, the $+1$ sequence has
+the *heavier* $\omega \le 2$ tail. The diagnostic predicts $(S_{+1})$ is
+structurally **harder** than $(S_{-1})$: the obstruction deterministically
+deletes $\ge 0.16$ mean units of $\omega$ contribution (from $p \le 10^4$ alone)
+with no compensating mechanism. Both
+hypotheses remain supported only as density *trends* ($M$: $0.791 \to 0.387$;
+$M_{+1}$: $0.809 \to 0.442$, both decreasing over $10^6 \to 10^{18}$); neither
+is proof, and the $+1$ side shows a structural bias against random-AP behaviour
+that the $-1$ side does not.
+
+**Corollary A1b chain verified at $10^6$ (asserted in
+`measure_Mplus1_891.py`):** $D = 12 \le M_{+1}(10^6) = 89$ ✓ and
+$B_2(10^6) = 69 \le M_{+1} + 5M = 89 + 5 \cdot 87 = 524$ ✓.
+
+**Literature note (searched 2026-12-21).** We found **no published results**
+giving lower bounds on $\omega(2^a 3^b \pm 1)$, or an Erdős–Kac theorem for
+either sequence. Closest classical material: Størmer's theorem (consecutive
+3-smooth numbers are finite, classified via Pell equations; see also Chein
+1976) and Waldschmidt's survey of Pillai's work on $S$-unit equations — neither
+addresses the distribution of $\omega$ on $2^a 3^b \pm 1$. This is consistent
+with the gap declared in §6.
+
 ## 6. The gap — why $(S_{-1})$ is out of reach (unconditional AND under GRH)
 
 $(S_{-1})$ demands lower bounds on $\omega(2^a 3^b - 1)$ for *almost all* $(a, b)$.
@@ -232,8 +341,13 @@ and the conditional route is the only one of the two that can reach $o((\ln X)^2
 cd C:\Users\Mauricio\Downloads\mathmining-lab\scripts
 python explore_891_frontA.py            # measurements (table §5.2); ~25 s total
 python verify_frontA.py --ap1e6         # ALL asserts: A1, A2, A3, A4; ~3 s
+python measure_Mplus1_891.py            # M_{+1} table (§5.4) + A1b assert chain; ~6 s
+python omega_plus1_diagnostic.py 10000  # subgroup diagnostic (§5.4), p <= 10^4; ~10 s
 ```
-Both scripts are stdlib-only and deterministic (Pollard–Brent seeded with 891).
+All four scripts are stdlib-only and deterministic (Pollard–Brent seeded with
+891). `measure_Mplus1_891.py` writes `results_Mplus1_891.json`;
+`omega_plus1_diagnostic.py` hard-asserts the zero-hit obstruction for every
+prime $p \le$ its argument with $-1 \notin \langle 2,3 \rangle \pmod p$.
 The Rust engine's production constants are re-asserted by
 `submissions\erdos-891-smooth-centres\erdos891_crt.exe cert891`.
 
@@ -265,3 +379,23 @@ The Rust engine's production constants are re-asserted by
    asymptotic underestimates it by $\sim 2.7\times$; both would have made the
    $c-1$ sequence look "anomalous" when it is not. The sieved baseline is the
    reference.
+8. **The subgroup law is verified only for $p \le 10^4$**, and near the top of
+   that range the centre count (1,081) is comparable to $|H_p|$, so
+   equidistribution is marginal there (the few-percent negative bias in the
+   table sums is consistent with this). The *hard* zero-hit obstruction check,
+   by contrast, is unconditional for any $p$ (the closure of $\langle 2,3\rangle$
+   mod $p$ is decidable); only its extent (155 primes, $p \le 10^4$) is finite.
+9. **Audit note on the tail baseline (resolved 2026-12-21).** Comparing the
+   $p > 10^4$ tail against $\ln\ln X - \ln\ln 10^4 = 1.5041$ overstated it by
+   $\approx 0.48$ because $c = 2^a 3^b \le X$ distributes uniformly on a 2D
+   triangle in log-space ($\mathbb{E}[\ln\ln c] = 3.2455$ vs $\ln\ln X = 3.7244$).
+   Against the true baseline $\mathbb{E}[\ln\ln c] - \ln\ln 10^4 = 1.0252$,
+   both measured tails ($1.1304$ for $c+1$, $1.0750$ for $c-1$) sit slightly
+   *above* uniform, matching the subgroup law. The $z \approx -5$ for $c+1$
+   against $\ln\ln X + M - 5/6$ mixes the triangle shift with the small-prime
+   obstruction; $z$-scores against $\ln\ln X$ should not be quoted as normality
+   tests for either sequence.
+10. **The obstructed-prime list comes from a BFS closure** of $\langle 2,3\rangle$
+   mod $p$; it was spot-checked by hand ($p=23$: $\mathrm{ord}(2) =
+   \mathrm{ord}(3) = 11$, index-2 subgroup without $-1$) but not against a
+   second independent implementation.

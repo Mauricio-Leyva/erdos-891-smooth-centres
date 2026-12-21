@@ -2,7 +2,7 @@
 
 A unified **verified partial result** on [Erdős Problem #891](https://www.erdosproblems.com/891), which asks whether for every integer $k \ge 2$ and all sufficiently large $n$, the interval $[n, n + P_k)$ (where $P_k = p_1 p_2 \cdots p_k$ is the $k$-th primorial) contains at least one integer $m$ with $\omega(m) > k$ distinct prime factors.
 
-> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6`, and a lean-4 feasibility assessment of the formalization (`FRONT_C_891.md`).
+> **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6, 7` (first `k = 7` record: to $10^{14}$, validated by independent sieve `audit7`), heuristic/reduction analyses (`FRONT_A_891.md`, `FRONT_D_891.md`), and a Lean 4 formalization feasibility assessment (`FRONT_C_891.md`).
 
 ## Summary of Results
 
@@ -37,28 +37,36 @@ A unified **verified partial result** on [Erdős Problem #891](https://www.erdos
 | $k=5$, $L=120$, req=2 | 23,553,062,720 / 24,883,200,000 | 0.946214 | `3.185101` $\cdot(\ln X)^5$ | |
 | $k=5$, $L=144$, req=2 | 53,294,729,472 / 61,917,364,224 | 0.859063 | **`2.891734`** $\cdot(\ln X)^5$ | Theorem 5 |
 
-### 2. Certified Multi-Core Sweeps ($k = 2\dots 6$, `unresolved = 0`)
+### 2. Certified Multi-Core Sweeps ($k = 2\dots 7$, `unresolved = 0`)
 
 Primality testing uses the first 20 prime bases (up to $71$) — strictly stronger than the 13 bases ($\le 41$) that are **100% deterministic** below $\psi_{13} = 3.317 \times 10^{24}$ (Theorem 1.1 of Sorenson & Webster, 2017, arXiv:1509.00864) — and a probable-prime test above (with zero false composites, so it can never silently hide a true bad start).
+
+Initial certified sweep (`verify_sweep_891.py`), extended by the 11-rung ladder (`sweep_push_891.py`, 2026-12-21, `2474 s`, every rung `unresolved = 0`; bad sets invariant across heights within each $k$):
 
 | $k$ | $P_k$ | Range verified | Smooth centres | Bad starts | Last bad $n$ | Last centre $c$ | Primality rigor |
 | ---: | ---: | --- | ---: | ---: | ---: | ---: | --- |
 | **2** | 6 | $10^{300}$ | 312,497 | 69 | `4,372` | `4,374` | Det. $\le 3.317\times 10^{24}$; prob. above |
 | **3** | 30 | $10^{40}$ | 100,460 | 464 | `8,615` | `8,640` | Det. $\le 3.317\times 10^{24}$; prob. above |
 | **4** | 210 | $10^{24}$ | 133,426 | 4,575 | `50,841` | `51,030` | **100% deterministic** |
-| **5** | 2,310 | $10^{16}$ | 56,157 | 54,792 | `207,900` | `207,900` | **100% deterministic** |
-| **6** | 30,030 | $10^{12}$ | 11,598 | 893,250 | `2,404,710` | `2,432,430` | **100% deterministic** |
+| **5** | 2,310 | **$10^{24}$** *(initial: $10^{16}$)* | 519,993 | 54,792 | `207,900` | `207,900` | **100% deterministic** |
+| **6** | 30,030 | **$10^{20}$** *(initial: $10^{12}$)* | 436,292 | 893,250 | `2,404,710` | `2,432,430` | **100% deterministic** |
+| **7** | 510,510 | **$10^{14}$** *(first record)* | 32,420 | 16,313,640 | `38,858,820` | `39,309,270` | **100% deterministic** |
+
+*(For `k = 7`, `16,313,640 = 9,189,180` automatic band below the first $\omega \ge 8$ integer `9,699,690` plus `7,124,460` sporadic survivors. Validated by `selfcheck`, `smoke7`, and `audit7` — independent $\omega$-sieve set-identical to $10^7$.)*
 
 ## Repository Layout
 
 - [`PROOF.md`](PROOF.md) — Complete, self-contained proof of Lemma 1, Theorems 1–5, the improved-runs section, computational methodology, and research note on the 2-generator second-moment route toward $B_k(X) = o_k((\ln X)^k)$.
-- [`FRONT_A_891.md`](FRONT_A_891.md) — $k=2$ reduction $B_2(X) \le D(X) + 5\,M(X+5) \le M_{+1}(X) + 5\,M(X+5)$ toward $B_2(X) = o((\ln X)^2)$: Lemma A1, Corollary A1b, conditional Theorem A2, empirical data to $10^{18}$, GRH gap analysis, auditor notes.
+- [`FRONT_A_891.md`](FRONT_A_891.md) — $k=2$ reduction $B_2(X) \le D(X) + 5\,M(X+5) \le M_{+1}(X) + 5\,M(X+5)$ toward $B_2(X) = o((\ln X)^2)$: Lemma A1, Corollary A1b, conditional Theorem A2, $M$ and $M_{+1}$ data to $10^{18}$, subgroup diagnostic (`155` obstructed primes $p \le 10^4$), triangle $\mathbb{E}[\ln\ln c]$ baseline resolution, GRH gap analysis, auditor notes.
 - [`FRONT_C_891.md`](FRONT_C_891.md) — Lean 4 + mathlib formalization feasibility: what is easy (Lemma 1, CRT rules, small-$L$ counts), the bottlenecks (Zsigmondy absent from mathlib; 22B+-cell enumerations), and a P0–P6 roadmap with effort estimates.
+- [`FRONT_D_891.md`](FRONT_D_891.md) — Analytical note beyond $O((\ln X)^2)$: heuristic Poisson-tail shape $M \sim 0.581588\,(\ln X)(\ln\ln X)^2$, why no unconditional improvement is currently reachable, and speculative routes S1–S3.
 - [`erdos891_crt.rs`](erdos891_crt.rs) — Zero-dependency, L1/L2 cache-resident multi-threaded Rust engine (~420–560× faster than Python; cross-checked to the exact integer against `verify_bounds.py`). Modes: `verify` (regression), `push` (Theorems 2–4), `k5verify` ($k=5$ vs. Python reference), `k5 <L>`, `k2big <L>`, `k4x <L>...`, `cert891` (certification battery: re-asserts all 6 production configs exactly).
 - [`verify_bounds.py`](verify_bounds.py) — Independent Python 3.9+ verification of Theorem 1 and smaller moduli (`k=2: 15,120`, `k=3: 240`, `k=4: 60`), used to cross-check `erdos891_crt.rs`.
 - [`verify_k5_ref.py`](verify_k5_ref.py) — Independent full-grid Python reference for $k=5$; its expected counts are baked into the `k5verify` asserts (Rust == Python on 5 configs).
-- [`verify_sweep_891.py`](verify_sweep_891.py) — Multi-core sweep script reproducing the $k = 2\dots 6$ table above (`unresolved = 0`).
+- [`verify_sweep_891.py`](verify_sweep_891.py) — Multi-core sweep script reproducing the initial $k = 2\dots 6$ records (`unresolved = 0`).
+- [`sweep_push_891.py`](sweep_push_891.py) — Extended 11-rung sweep harness importing the certified procedures from `verify_sweep_891.py` (`k = 5 \to 10^{24}`, `k = 6 \to 10^{20}`, first `k = 7` record to $10^{14}$), with `selfcheck`, `smoke7`, and independent-sieve `audit7`. Evidence: [`results_sweep_push.json`](results_sweep_push.json), `selfcheck_log.txt`, `audit7_log.txt`, `push_log.txt`.
 - [`audit_brute_force.py`](audit_brute_force.py) — Independent brute-force $\omega(x)$ sieve audit for $k = 2, 3, 4$, plus direct certificates for all five final bad starts.
+- [`scripts/`](scripts/) — Self-contained stdlib verification and diagnostic scripts: `verify_frontA.py`, `explore_891_frontA.py`, `measure_Mplus1_891.py`, `results_Mplus1_891.json`, `omega_plus1_diagnostic.py`, `verify_frontD.py`, and `verify_sweep_push_891.py`.
 
 ## Reproduction
 
@@ -77,9 +85,15 @@ rustc -O -C target-cpu=native erdos891_crt.rs -o erdos891_crt
 python3 audit_brute_force.py
 python3 verify_bounds.py --quick
 python3 verify_sweep_891.py
+python3 sweep_push_891.py selfcheck
+python3 sweep_push_891.py audit7
 
-# 3. Front A battery (reduction B_2 <= D + 5 M(X+5), empirical (S_-1) data; ~3s)
-python3 ../scripts/verify_frontA.py
+# 3. Verification batteries for the extended sweeps, Front A, and Front D (stdlib only)
+python3 scripts/verify_sweep_push_891.py
+python3 scripts/verify_frontA.py --ap1e6
+python3 scripts/measure_Mplus1_891.py
+python3 scripts/omega_plus1_diagnostic.py 10000
+python3 scripts/verify_frontD.py
 ```
 
 ## License

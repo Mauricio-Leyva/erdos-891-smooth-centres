@@ -1,0 +1,4 @@
+sweep_push_891 | mode=audit7 | workers=12
+audit7: omega sieve done [3s]; unique omega>=8 number <= 10,510,510: [9699690]
+audit7: naive bad starts n <= 10^7: 9,489,490 (= 10^7 - 510510)
+audit7 OK: sweep (limit 10,510,510) == naive sieve, exactly 9,489,490 bad starts, set-identical | sweep total bads (incl. n > N): 9,699,690 | centres=19 | [77s]
