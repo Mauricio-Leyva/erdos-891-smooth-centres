@@ -69,39 +69,66 @@ for every $R \ge 3$. Taking $\limsup_{X \to \infty} B_k(X) / (\ln X)^k$ and lett
 
 ---
 
-## Theorem 2 (Explicit Zsigmondy–CRT Bound for $k = 2$)
+## Theorem 2 (Explicit Zsigmondy–CRT Bound for $k = 2$, $L = 15{,}120$)
 
 For $k = 2$ ($P_2 = 6$),
-$$B_2(X) \le 1.60263\,(\ln X)^2 + O(\ln X).$$
-This eliminates at least **59.32%** of all $3$-smooth centres $c = 2^a 3^b$ unconditionally.
+$$B_2(X) \le 1.39044\,(\ln X)^2 + O(\ln X).$$
+This eliminates at least **64.71%** of all $3$-smooth centres $c = 2^a 3^b$ unconditionally.
+
+*(In `verify_crt_zsigmondy.py` we also retain the fast $L = 2{,}160$ certificate yielding $B_2(X) \le 1.60263\,(\ln X)^2 + O(\ln X)$ in ~9 s; below we extend the exact same method to $L = 15{,}120$ in `verify_v2_bounds.py`.)*
 
 **Proof.**
 Restrict to $(a, b) \in \mathbb{Z}_{\ge 3} \times \mathbb{Z}_{\ge 2}$; the excluded pairs satisfy $a \in \{1, 2\}$ or $b = 1$, contributing at most $O(\ln X)$ centres.
 
-Fix $L = 2160$ and let $\mathcal{Q}$ be the set of $21$ primes $q \ge 5$ such that $\operatorname{ord}_q(2) \mid L$ and $\operatorname{ord}_q(3) \mid L$:
-$$\mathcal{Q} = \{5, 7, 11, 13, 17, 19, 31, 37, 41, 61, 73, 97, 109, 181, 241, 271, 433, 541, 577, 2161, 15121\}.$$
-For every residue class $(a, b) \in (\mathbb{Z}/L\mathbb{Z})^2$ and every offset $t \in \{-5, -4, -3, -2, -1, 1, 2, 3, 4, 5\}$, we mark $t$ as **killed** (guaranteeing $\omega(c + t) \ge 3$ for all $c = 2^a 3^b$ with $a \ge 3, b \ge 2$ in that class) whenever **either**:
+Fix $L = 15{,}120 = 2^4 \cdot 3^3 \cdot 5 \cdot 7$ and let $\mathcal{Q}$ be the set of $41$ primes $q \in [5, 200{,}000]$ satisfying $\operatorname{ord}_q(2) \mid L$ and $\operatorname{ord}_q(3) \mid L$. For every residue class $(a, b) \in (\mathbb{Z}/L\mathbb{Z})^2$ and every offset $t \in \{-5, \dots, -1, 1, \dots, 5\}$, we mark $t$ as **killed** (guaranteeing $\omega(c + t) \ge 3$ for all $c = 2^a 3^b$ with $a \ge 3, b \ge 2$ in that class) whenever **either**:
 
 1. **CRT divisibility:** For $t \in \{\pm 2, \pm 3, \pm 4\}$, at least $2$ distinct primes $q \in \mathcal{Q}$ divide $c + t$ (together with $2 \mid c+t$ for $t \in \{\pm 2, \pm 4\}$ or $3 \mid c+t$ for $t \in \{\pm 3\}$, this forces $\omega(c + t) \ge 3$); or for $t \in \{\pm 1, \pm 5\}$, at least $3$ distinct primes $q \in \mathcal{Q}$ divide $c + t$.
-2. **Algebraic / Zsigmondy kills (for primes dividing $L = 2^4 \cdot 3^3 \cdot 5$):**
-   - If $2 \mid (a - 1)$ and $2 \mid b$: write $c - 2 = 2(u - 1)(u + 1)$ with $u = 2^{(a-1)/2} 3^{b/2}$. Since $a \ge 3, b \ge 2$, $6 \mid u$ and $u \ge 6$, so $u - 1 \ge 5$ and $u + 1 \ge 7$ are coprime to each other and to $6$, giving $\omega(c - 2) \ge 3$ (kills $t = -2$).
-   - If $2 \mid a$ and $2 \mid (b - 1)$: similarly $c - 3 = 3(v - 1)(v + 1)$ with $6 \mid v$ (kills $t = -3$).
-   - If $2 \mid (a - 2)$ and $2 \mid b$: similarly $c - 4 = 4(w - 1)(w + 1)$ with $6 \mid w$ (since $a \ge 3$ and $2 \mid (a-2)$ forces $a \ge 4$, so $a - 2 \ge 2$) (kills $t = -4$).
-   - If $r \in \{3, 5\}$ divides $\gcd(a - 1, b)$: $c \pm 2 = 2(u^r \pm 1)$ with $6 \mid u$ kills both $t = -2$ and $t = +2$ by the proof of Theorem 1.
-   - If $r \in \{3, 5\}$ divides $\gcd(a, b - 1)$: $c \pm 3 = 3(v^r \pm 1)$ with $6 \mid v$ kills both $t = -3$ and $t = +3$.
-   - If $r \in \{3, 5\}$ divides $\gcd(a - 2, b)$: $c \pm 4 = 4(w^r \pm 1)$ with $6 \mid w$ (since $a \ge 3 \implies a - 2 \ge 1$) kills both $t = -4$ and $t = +4$.
-   - If $4 \mid a$ and $4 \mid b$: $c - 1 = (u - 1)(u + 1)(u^2 + 1)$ with $u = 2^{a/4} 3^{b/4} \ge 6$ even; the three factors are pairwise coprime and $\ge 5$, so $\omega(c - 1) \ge 3$ (kills $t = -1$).
-   - If $9 \mid a$ and $9 \mid b$: $c - 1 = (u - 1)\Phi_3(u)\Phi_9(u)$ with $u = 2^{a/9} 3^{b/9} \ge 6$; by Zsigmondy's theorem, these three factors contribute three distinct primes, so $\omega(c - 1) \ge 3$ (kills $t = -1$).
+2. **Algebraic / Zsigmondy kills (for primes dividing $L = 2^4 \cdot 3^3 \cdot 5 \cdot 7$):**
+   - If $2 \mid (a - 1)$ and $2 \mid b$: $c - 2 = 2(u - 1)(u + 1)$ with $u = 2^{(a-1)/2} 3^{b/2}$ ($6 \mid u \ge 6$), killing $t = -2$.
+   - If $2 \mid a$ and $2 \mid (b - 1)$: $c - 3 = 3(v - 1)(v + 1)$ with $6 \mid v \ge 12$, killing $t = -3$.
+   - If $2 \mid (a - 2)$ and $2 \mid b$: $c - 4 = 4(w - 1)(w + 1)$ with $6 \mid w \ge 6$ (since $a \ge 3$ and $2 \mid (a-2) \implies a \ge 4$), killing $t = -4$.
+   - If $r \in \{3, 5, 7\}$ divides $\gcd(a - 1, b)$, $\gcd(a, b - 1)$, or $\gcd(a - 2, b)$: kills $\pm 2$, $\pm 3$, or $\pm 4$, respectively, by Theorem 1 (as $6 \mid u, v, w \ge 6$).
+   - If $4 \mid a$ and $4 \mid b$: $c - 1 = (u - 1)(u + 1)(u^2 + 1)$ with $u = 2^{a/4} 3^{b/4} \ge 6$ even; these three factors are pairwise coprime and $\ge 5$, killing $t = -1$.
+   - If $r^2 \mid a$ and $r^2 \mid b$ ($r = 3$, since $9 \mid L$): $c - 1 = (u - 1)\Phi_r(u)\Phi_{r^2}(u)$ and (as $r^2$ is odd) $c + 1$ is divisible by $(u + 1)\Phi_{2r}(u)\Phi_{2r^2}(u)$, with $u \ge 6$; Zsigmondy's theorem gives $3$ distinct primes in each, killing both $t = -1$ and $t = +1$.
+   - If $2r \mid a$ and $2r \mid b$ ($r \in \{3, 5, 7\}$): $c - 1 = u^{2r} - 1$ is divisible by $(u - 1)(u + 1)\Phi_r(u)\Phi_{2r}(u)$ ($u \ge 6$), giving $\ge 4$ distinct primes by Zsigmondy's theorem and killing $t = -1$.
+   - If $r_1 r_2 \mid a$ and $r_1 r_2 \mid b$ (distinct $r_1, r_2 \in \{3, 5, 7\}$): $c - 1 = u^{r_1 r_2} - 1$ is divisible by $(u-1)\Phi_{r_1}(u)\Phi_{r_2}(u)\Phi_{r_1 r_2}(u)$ and (as $r_1 r_2$ is odd) $c + 1$ is divisible by $(u+1)\Phi_{2r_1}(u)\Phi_{2r_2}(u)\Phi_{2r_1 r_2}(u)$ ($u \ge 6$), giving $\ge 4$ distinct primes in each and killing both $t = -1$ and $t = +1$.
 
-A residue class mod $L$ **survives** if and only if at least one of the 6 windows $[-5, 0], [-4, 1], [-3, 2], [-2, 3], [-1, 4], [0, 5]$ contains no killed offset.
+Exact enumeration in `verify_v2_bounds.py` finds exactly
+$$85{,}823{,}472 \text{ surviving classes out of } 15{,}120^2 = 228{,}614{,}400 \qquad \bigl(0.37540711\ldots\bigr).$$
+Multiplying by the CRT-independent odd-prime tail over all primes $11 \le r \le 10^5$ ($\gcd(15{,}120, r) = 1$):
+$$\delta = \frac{85{,}823{,}472}{228{,}614{,}400} \cdot \prod_{\substack{11 \le r \le 10^5 \\ r\text{ prime}}} \left(1 - \frac{2}{r^2}\right) = 0.37540711\ldots \times 0.94014713\ldots = 0.35293792\ldots$$
+(eliminating **64.71%** unconditionally). Multiplying by $\frac{3}{\ln 2 \ln 3} \approx 3.939593$ gives
+$$B_2(X) \le 1.390432\,(\ln X)^2 + O(\ln X) < 1.39044\,(\ln X)^2 + O(\ln X). \qquad \blacksquare$$
 
-Exact enumeration in `verify_crt_zsigmondy.py` finds exactly
-$$2{,}104{,}703 \text{ surviving classes out of } 2160^2 = 4{,}665{,}600 \qquad \bigl(\approx 0.451111\bigr).$$
+---
 
-Now let $R$ be the finite set of all odd primes $r \le 10^5$ with $r \nmid 2160$ (i.e. $r \ge 7$), and set $M = \prod_{r \in R} r$. Since $\gcd(L, M) = 1$, by CRT and the proof of Theorem 1 (for $k = 2$), the exact surviving fraction modulo $LM$ after additionally excluding the disjoint events $E_{1, r} = \{r \mid (a-1),\, r \mid b\}$ and $E_{2, r} = \{r \mid a,\, r \mid (b-1)\}$ for every $r \in R$ is:
-$$\delta = \frac{2{,}104{,}703}{4{,}665{,}600} \cdot \prod_{\substack{7 \le r \le 10^5 \\ r\text{ prime}}} \left(1 - \frac{2}{r^2}\right) = 0.4511108968\ldots \times 0.9017737731\ldots = 0.4067999755\ldots$$
-(eliminating **59.320002%** $> 59.32\%$ of all $3$-smooth centres unconditionally). Multiplying by the simplex constant $\frac{3}{\ln 2 \ln 3} \approx 3.939593$ gives
-$$B_2(X) \le 1.602626\,(\ln X)^2 + O(\ln X) < 1.60263\,(\ln X)^2 + O(\ln X). \qquad \blacksquare$$
+## Theorem 3 (Explicit 3D Zsigmondy–CRT Bound for $k = 3$, $L = 240$)
+
+For $k = 3$ ($P_3 = 30$),
+$$B_3(X) \le 2.83574\,(\ln X)^3 + O\big((\ln X)^2\big).$$
+This eliminates at least **30.49%** of all $5$-smooth centres $c = 2^a 3^b 5^c$ unconditionally (down from the naive simplex constant $\frac{30}{6 \ln 2 \ln 3 \ln 5} \approx 4.07968$).
+
+**Proof.**
+Restrict to $(a_1, a_2, a_3) \in \mathbb{Z}_{\ge 2}^3$; the boundary contributes $O((\ln X)^2)$ centres. Fix $L = 240 = 2^4 \cdot 3 \cdot 5$ and let $\mathcal{Q}_3$ be the set of $8$ primes $q \in [7, 200{,}000]$ with $\operatorname{ord}_q(p_i) \mid L$ for $i = 1, 2, 3$. Consider the $14$ offsets
+$$T = \{\pm 6, \pm 10, \pm 12, \pm 15, \pm 18, \pm 20, \pm 24\},$$
+each of which is divisible by exactly $2$ primes of $\{2, 3, 5\}$. Thus any $t \in T$ is guaranteed to satisfy $\omega(c + t) \ge 4$ whenever **either**:
+1. At least $2$ distinct primes $q \in \mathcal{Q}_3$ divide $c + t$; or
+2. For $s_1 = 15, s_2 = 10, s_3 = 6$:
+   - $2 \mid (a_i - 1)$ for all $i \neq j$ and $2 \mid a_j$ (kills $-s_j$, since $c - s_j = s_j(w - 1)(w + 1)$ with $30 \mid w \ge 30$);
+   - $r \in \{3, 5\}$ divides $a_i - 1$ for all $i \neq j$ and $r \mid a_j$ (kills both $-s_j$ and $+s_j$ by Theorem 1).
+
+A class in $(\mathbb{Z}/240\mathbb{Z})^3$ survives if and only if some length-$30$ window $[n, n + 29]$ containing $0$ avoids all killed offsets in $T$. Exact enumeration in `verify_v2_bounds.py` yields
+$$9{,}746{,}488 \text{ surviving classes out of } 240^3 = 13{,}824{,}000 \qquad \bigl(0.70504109\ldots\bigr).$$
+Multiplying by the CRT-independent odd-prime tail $\prod_{7 \le r \le 10^5} (1 - 3/r^3) = 0.985882\ldots$ gives surviving density $\le 0.695087\ldots$ (**30.49% eliminated**), and multiplying by $\frac{5}{\ln 2 \ln 3 \ln 5} \approx 4.07968$ gives
+$$B_3(X) \le 2.83573\,(\ln X)^3 + O\big((\ln X)^2\big) < 2.83574\,(\ln X)^3 + O\big((\ln X)^2\big). \qquad \blacksquare$$
+
+---
+
+## Research Remark: Toward $B_k(X) = o_k((\ln X)^k)$
+
+Empirical evaluation over $[3, 200] \times [2, 200]$ with all primes $q \le Q$ shows the surviving fraction of $3$-smooth centres dropping rapidly toward $0$: `72.46%` ($Q = 50$), `45.98%` ($Q = 200$), `27.02%` ($Q = 1000$), and **`16.52%` ($Q = 5000$, 83.48% eliminated)**.
+
+For a second-moment proof that $B_2(X) = o((\ln X)^2)$ using primes $q \equiv 3 \pmod 4$ with $(q-1)/2$ free of odd prime factors $\le D$, a naive bound $\gcd((q_1-1)/2, (q_2-1)/2)$ diverges because $\sum 1/p = \infty$. However, because $c = 2^a 3^b$ has **two** independent generators, the $p$-Sylow projection of $(a, b) \mapsto (4^a 9^b \bmod q_1, 4^a 9^b \bmod q_2)$ into $\mathbb{F}_p^2$ only loses rank when the discrete-log ratios $\lambda(q_1, p) = \log_4(9) \in \mathbb{P}^1(\mathbb{F}_p)$ and $\lambda(q_2, p)$ coincide—which happens with density $\sim 1/p$ per prime $p$, turning the excess contribution into $\sum_{p > D} O(1/p^2) = O(1/D) \to 0$. Empirically at $Q = 10^5, D = 23$, this exact 2-generator correlation ratio is `0.01445` (vs. `0.4848` for the crude `gcd` bound). Turning this into an unconditional proof requires uniform control of the collision pairs $(q_1, q_2)$ for medium primes $p$ without GRH.
 
 ---
 
