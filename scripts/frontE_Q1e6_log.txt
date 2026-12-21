@@ -1,0 +1,10 @@
+Front E ÔÇö 2-generator second moment
+Q=1000000 D=23 A=2 | |S|=8562 primes q | M_q<m for 0 q | inactive (p|m, p not| M)= 0
+thresholds: small p <= 190 = (ln Q)^A ; medium 190 < p <= 1000 = Q^1/2 ; large p > 1000
+correlation ratio (weights 1/(M1 M2)): exact = 0.013085807, crude = 0.622767516
+pairs with G_exact>1: 6380 (stored in pair map)
+range small : p-count=33 incidences=3741 pair-tiles=286336 collisions=6301 expected=6279.984 z=0.27 ratio=1.0033 excess=+21.0 localR_exact=0.011842 localR_crude=0.457152
+range medium: p-count=126 incidences=2300 pair-tiles=25399 collisions=76 expected=81.618 z=-0.62 ratio=0.9312 excess=-5.6 localR_exact=0.001241 localR_crude=0.104798
+range large : p-count=5207 incidences=7012 pair-tiles=4752 collisions=3 expected=2.737 z=0.16 ratio=1.0960 excess=+0.3 localR_exact=0.000002 localR_crude=0.048643
+elapsed 0.11s
+wrote scripts\results_frontE_Q1e6.json

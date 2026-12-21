@@ -110,6 +110,18 @@ python3 scripts/verify_frontD.py
 cd lean && lake exe cache get && lake build
 ```
 
+## Addendum — continuations 3–5 (2026-12-21, additive on top of `1f29468`)
+
+Added on top of the `9n4ceg` submission snapshot (`1f29468`, history untouched):
+
+- **Front E — 2-generator second moment:** [`FRONT_E_891.md`](FRONT_E_891.md) + `frontE_891.rs` + `scripts/verify_frontE.py` + `scripts/results_frontE_Q1e5..Q1e8.json`. Exact $\lambda(q,p)=\log_4(9)$ collision measurements up to $Q=10^8$, split into small/medium/large $p$-ranges; numerical evidence only; the medium-range wall is located precisely and literature-checked.
+- **Independent Rust sweep engine:** `erdos891_sweep.rs` (zero dependencies, dynamic work-stealing fixing the F12 chunk imbalance, real progress, 128-bit Montgomery arithmetic, deterministic below $\psi_{13}$) + `scripts/verify_rust_sweep.py` + `scripts/results_rust_*.json`. Re-verifies all three certified records exactly and pushes $k=6$ and $k=7$ to $10^{24}$ (100% deterministic; `unresolved = 0`).
+- **Lean 4:** `lean/Erdos891/CRT.lean` (general CRT kill rule), `lean/Erdos891/K2AllWitnesses.lean` (all 69 listed $k=2$ bad starts are bad), and `lean/Erdos891/FrontF.lean` (`M_RP_dvd_lcm`, `M_RP_le_pow_pi`, `residual_prime_gt_R`, `lemma2_quot_one_or_prime`), all with zero `sorry`, zero `native_decide`, standard axioms only.
+- **Front F (theory only):** [`FRONT_F_891.md`](FRONT_F_891.md) + `scripts/verify_frontF_bounds.py` — Turán–Kubilius/conditioning/Chebyshev route; proves the unconditional partial lemma that $R=P/\ln\ln P$ kills the residual collision sum $E_M\ll(\ln\ln P)^2/\ln P$, and isolates the remaining class-concentration/Erdős–Kac wall (Hypothesis H-class).
+- **Front G (theory only):** [`FRONT_G_891.md`](FRONT_G_891.md) + `scripts/verify_frontG.py` — simultaneous 6-window sieve (shape conditional on quasi-independence; positive gluing factor blocks upper bound), divergent-density exclusion families (no codim-1 algebraic family; CRT not independent), and ESS/$S$-unit partial bound: $P$-smooth $c\pm1$ centres are $\le(\ln X)^{o(1)}$, while moving large primes defeat ESS/Baker.
+
+Logs and full details are in `scripts/*_log.txt`.
+
 ## License
 
 MIT — see [`LICENSE`](LICENSE).

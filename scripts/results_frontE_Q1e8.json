@@ -1,0 +1,37 @@
+{
+  "source": "frontE_891.rs",
+  "Q": 100000000, "D": 23, "A": 2,
+  "num_q_in_S": 628068, "num_q_M_lt_m": 122, "inactive_p_incidences": 122,
+  "small_threshold": 339, "sqrt_Q": 10000,
+  "correlation_ratio_exact": 0.012714834999,
+  "correlation_ratio_crude": 0.837780847404,
+  "denominator_Mweights": 0.069762936836,
+  "pairs_G_exact_gt1": 34748980,
+  "ranges": [
+    {"name": "small", "p_count": 59, "incidences": 339273, "pair_tiles": 1642341869, "collisions": 34617383, "expected": 34627655.235904120, "variance": 33755238.426378019, "z": -1.768049397, "ratio_actual_expected": 0.999703352, "excess_sum": -10272.235904103, "local_R_exact": 0.012569729051, "local_R_crude": 0.566567686000, "max_excess_p": 43, "max_excess": 516.181818},
+    {"name": "medium", "p_count": 1161, "incidences": 284092, "pair_tiles": 83596226, "collisions": 134076, "expected": 133686.939291182, "variance": 133419.022946792, "z": 1.065144418, "ratio_actual_expected": 1.002910237, "excess_sum": 389.060708817, "local_R_exact": 0.000142562857, "local_R_crude": 0.171920342667, "max_excess_p": 509, "max_excess": 95.194118},
+    {"name": "large", "p_count": 291754, "incidences": 493769, "pair_tiles": 1876719, "collisions": 88, "expected": 98.057901776, "variance": 98.051262217, "z": -1.015735884, "ratio_actual_expected": 0.897428952, "excess_sum": -10.057901776, "local_R_exact": 0.000000331280, "local_R_crude": 0.041817250426, "max_excess_p": 12739, "max_excess": 1.879121}
+  ],
+  "top_primes_by_pair_tiles": [
+    {"p": 29, "range": "small", "n_p": 22424, "pair_tiles": 251406676, "collisions": 8379361, "expected": 8380222.533333, "max_class": 799},
+    {"p": 31, "range": "small", "n_p": 20849, "pair_tiles": 217329976, "collisions": 6788967, "expected": 6791561.750000, "max_class": 718},
+    {"p": 37, "range": "small", "n_p": 17316, "pair_tiles": 149913270, "collisions": 3944442, "expected": 3945086.052632, "max_class": 493},
+    {"p": 41, "range": "small", "n_p": 15746, "pair_tiles": 123960385, "collisions": 2950838, "expected": 2951437.738095, "max_class": 414},
+    {"p": 43, "range": "small", "n_p": 14897, "pair_tiles": 110952856, "collisions": 2522172, "expected": 2521655.818182, "max_class": 377},
+    {"p": 47, "range": "small", "n_p": 13764, "pair_tiles": 94716966, "collisions": 1972413, "expected": 1973270.125000, "max_class": 316},
+    {"p": 53, "range": "small", "n_p": 12027, "pair_tiles": 72318351, "collisions": 1339530, "expected": 1339228.722222, "max_class": 246},
+    {"p": 59, "range": "small", "n_p": 10860, "pair_tiles": 58964370, "collisions": 982723, "expected": 982739.500000, "max_class": 219},
+    {"p": 61, "range": "small", "n_p": 10488, "pair_tiles": 54993828, "collisions": 886028, "expected": 886997.225806, "max_class": 192},
+    {"p": 67, "range": "small", "n_p": 9484, "pair_tiles": 44968386, "collisions": 660625, "expected": 661299.794118, "max_class": 167},
+    {"p": 71, "range": "small", "n_p": 8918, "pair_tiles": 39760903, "collisions": 551583, "expected": 552234.763889, "max_class": 153},
+    {"p": 73, "range": "small", "n_p": 8712, "pair_tiles": 37945116, "collisions": 512906, "expected": 512771.837838, "max_class": 137},
+    {"p": 79, "range": "small", "n_p": 7988, "pair_tiles": 31900078, "collisions": 397826, "expected": 398750.975000, "max_class": 121},
+    {"p": 83, "range": "small", "n_p": 7623, "pair_tiles": 29051253, "collisions": 345478, "expected": 345848.250000, "max_class": 111},
+    {"p": 89, "range": "small", "n_p": 7153, "pair_tiles": 25579128, "collisions": 284490, "expected": 284212.533333, "max_class": 98},
+    {"p": 97, "range": "small", "n_p": 6492, "pair_tiles": 21069786, "collisions": 215399, "expected": 214997.816327, "max_class": 88},
+    {"p": 101, "range": "small", "n_p": 6307, "pair_tiles": 19885971, "collisions": 193763, "expected": 194960.500000, "max_class": 78},
+    {"p": 103, "range": "small", "n_p": 6175, "pair_tiles": 19062225, "collisions": 183117, "expected": 183290.625000, "max_class": 80},
+    {"p": 107, "range": "small", "n_p": 5915, "pair_tiles": 17490655, "collisions": 161783, "expected": 161950.509259, "max_class": 71},
+    {"p": 109, "range": "small", "n_p": 5812, "pair_tiles": 16886766, "collisions": 153575, "expected": 153516.054545, "max_class": 71}
+  ]
+}

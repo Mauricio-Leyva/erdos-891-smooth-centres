@@ -1,0 +1,4 @@
+D=13: |S|=10124 R_exact=0.019941497 R_crude=0.740252484 small: coll=31761 exp=31685.02 z=+0.44 | medium: coll=98 exp=115.13 z=-1.60 | large: coll=4 exp=3.35 z=+0.35
+D=23: |S|=8562 R_exact=0.013085807 R_crude=0.622767516 small: coll=6301 exp=6279.98 z=+0.27 | medium: coll=76 exp=81.62 z=-0.62 | large: coll=3 exp=2.74 z=+0.16
+D=47: |S|=7245 R_exact=0.003424764 R_crude=0.456574397 small: coll=1053 exp=1026.76 z=+0.82 | medium: coll=65 exp=66.71 z=-0.21 | large: coll=2 exp=2.07 z=-0.05
+D=89: |S|=6327 R_exact=0.001340386 R_crude=0.335339651 small: coll=231 exp=217.46 z=+0.92 | medium: coll=58 exp=60.92 z=-0.37 | large: coll=2 exp=1.34 z=+0.57

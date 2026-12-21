@@ -1,0 +1,37 @@
+{
+  "source": "frontE_891.rs",
+  "Q": 1000000, "D": 23, "A": 2,
+  "num_q_in_S": 8562, "num_q_M_lt_m": 0, "inactive_p_incidences": 0,
+  "small_threshold": 190, "sqrt_Q": 1000,
+  "correlation_ratio_exact": 0.013085807127,
+  "correlation_ratio_crude": 0.622767515802,
+  "denominator_Mweights": 0.047925505892,
+  "pairs_G_exact_gt1": 6380,
+  "ranges": [
+    {"name": "small", "p_count": 33, "incidences": 3741, "pair_tiles": 286336, "collisions": 6301, "expected": 6279.984469810, "variance": 6120.333047560, "z": 0.268628955, "ratio_actual_expected": 1.003346430, "excess_sum": 21.015530190, "local_R_exact": 0.011842217782, "local_R_crude": 0.457151581998, "max_excess_p": 43, "max_excess": 26.000000},
+    {"name": "medium", "p_count": 126, "incidences": 2300, "pair_tiles": 25399, "collisions": 76, "expected": 81.617788168, "variance": 81.316582505, "z": -0.622982432, "ratio_actual_expected": 0.931169561, "excess_sum": -5.617788168, "local_R_exact": 0.001241119432, "local_R_crude": 0.104797503149, "max_excess_p": 269, "max_excess": 2.388889},
+    {"name": "large", "p_count": 5207, "incidences": 7012, "pair_tiles": 4752, "collisions": 3, "expected": 2.737147669, "variance": 2.735265577, "z": 0.158932269, "ratio_actual_expected": 1.096031476, "excess_sum": 0.262852331, "local_R_exact": 0.000002469913, "local_R_crude": 0.048643223191, "max_excess_p": 3947, "max_excess": 0.999747}
+  ],
+  "top_primes_by_pair_tiles": [
+    {"p": 29, "range": "small", "n_p": 308, "pair_tiles": 47278, "collisions": 1547, "expected": 1575.933333, "max_class": 18},
+    {"p": 31, "range": "small", "n_p": 282, "pair_tiles": 39621, "collisions": 1226, "expected": 1238.156250, "max_class": 15},
+    {"p": 37, "range": "small", "n_p": 231, "pair_tiles": 26565, "collisions": 703, "expected": 699.078947, "max_class": 13},
+    {"p": 41, "range": "small", "n_p": 212, "pair_tiles": 22366, "collisions": 549, "expected": 532.523810, "max_class": 10},
+    {"p": 43, "range": "small", "n_p": 209, "pair_tiles": 21736, "collisions": 520, "expected": 494.000000, "max_class": 11},
+    {"p": 47, "range": "small", "n_p": 176, "pair_tiles": 15400, "collisions": 318, "expected": 320.833333, "max_class": 9},
+    {"p": 53, "range": "small", "n_p": 155, "pair_tiles": 11935, "collisions": 226, "expected": 221.018519, "max_class": 7},
+    {"p": 59, "range": "small", "n_p": 143, "pair_tiles": 10153, "collisions": 147, "expected": 169.216667, "max_class": 5},
+    {"p": 61, "range": "small", "n_p": 142, "pair_tiles": 10011, "collisions": 161, "expected": 161.467742, "max_class": 7},
+    {"p": 67, "range": "small", "n_p": 135, "pair_tiles": 9045, "collisions": 125, "expected": 133.014706, "max_class": 6},
+    {"p": 73, "range": "small", "n_p": 127, "pair_tiles": 8001, "collisions": 125, "expected": 108.121622, "max_class": 6},
+    {"p": 71, "range": "small", "n_p": 115, "pair_tiles": 6555, "collisions": 102, "expected": 91.041667, "max_class": 8},
+    {"p": 79, "range": "small", "n_p": 114, "pair_tiles": 6441, "collisions": 96, "expected": 80.512500, "max_class": 5},
+    {"p": 89, "range": "small", "n_p": 108, "pair_tiles": 5778, "collisions": 72, "expected": 64.200000, "max_class": 5},
+    {"p": 83, "range": "small", "n_p": 101, "pair_tiles": 5050, "collisions": 56, "expected": 60.119048, "max_class": 4},
+    {"p": 97, "range": "small", "n_p": 93, "pair_tiles": 4278, "collisions": 50, "expected": 43.653061, "max_class": 6},
+    {"p": 103, "range": "small", "n_p": 91, "pair_tiles": 4095, "collisions": 44, "expected": 39.375000, "max_class": 4},
+    {"p": 107, "range": "small", "n_p": 89, "pair_tiles": 3916, "collisions": 38, "expected": 36.259259, "max_class": 4},
+    {"p": 101, "range": "small", "n_p": 83, "pair_tiles": 3403, "collisions": 32, "expected": 33.362745, "max_class": 4},
+    {"p": 109, "range": "small", "n_p": 79, "pair_tiles": 3081, "collisions": 23, "expected": 28.009091, "max_class": 4}
+  ]
+}

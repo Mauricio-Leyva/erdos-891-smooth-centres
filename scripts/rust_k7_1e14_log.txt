@@ -1,0 +1,5 @@
+=== erdos891_sweep (independent Rust engine) k=7 exp10=14 | P=510510 | threads=12 ===
+    deterministic bound: limit + P - 1 < psi_13 = 3317044064679887385961981 (TRUE)
+    setup: 1021018 offsets, omega_sieve<= 12000000, 32420 smooth centres (0.08s)
+DONE k=7 @ 10^14 | centres=32420 | bad_starts=16313640 | distinct_bad_centres=45 | last_n=Some(38858820) (c=Some(39309270)) | unresolved=0 | 1.4s
+wrote scripts\results_rust_k7_1e14.json

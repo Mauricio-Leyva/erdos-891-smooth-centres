@@ -1,0 +1,37 @@
+{
+  "source": "frontE_891.rs",
+  "Q": 100000, "D": 23, "A": 2,
+  "num_q_in_S": 1040, "num_q_M_lt_m": 0, "inactive_p_incidences": 0,
+  "small_threshold": 132, "sqrt_Q": 316,
+  "correlation_ratio_exact": 0.014456104876,
+  "correlation_ratio_crude": 0.485462930688,
+  "denominator_Mweights": 0.036219111157,
+  "pairs_G_exact_gt1": 94,
+  "ranges": [
+    {"name": "small", "p_count": 23, "incidences": 400, "pair_tiles": 4009, "collisions": 92, "expected": 88.076356476, "variance": 85.897336138, "z": 0.423350128, "ratio_actual_expected": 1.044548204, "excess_sum": 3.923643524, "local_R_exact": 0.012848022614, "local_R_crude": 0.391027998548, "max_excess_p": 61, "max_excess": 3.919355},
+    {"name": "medium", "p_count": 33, "incidences": 159, "pair_tiles": 389, "collisions": 2, "expected": 2.063986748, "variance": 2.052576486, "z": -0.044662226, "ratio_actual_expected": 0.968998469, "excess_sum": -0.063986748, "local_R_exact": 0.001608082262, "local_R_crude": 0.057378996055, "max_excess_p": 281, "max_excess": 0.996454},
+    {"name": "large", "p_count": 746, "incidences": 855, "pair_tiles": 174, "collisions": 0, "expected": 0.355671090, "variance": 0.354877114, "z": -0.597048443, "ratio_actual_expected": 0.000000000, "excess_sum": -0.355671090, "local_R_exact": 0.000000000000, "local_R_crude": 0.036375946971, "max_excess_p": 337, "max_excess": 0.000000}
+  ],
+  "top_primes_by_pair_tiles": [
+    {"p": 29, "range": "small", "n_p": 34, "pair_tiles": 561, "collisions": 16, "expected": 18.700000, "max_class": 3},
+    {"p": 41, "range": "small", "n_p": 33, "pair_tiles": 528, "collisions": 13, "expected": 12.571429, "max_class": 3},
+    {"p": 31, "range": "small", "n_p": 30, "pair_tiles": 435, "collisions": 15, "expected": 13.593750, "max_class": 3},
+    {"p": 37, "range": "small", "n_p": 27, "pair_tiles": 351, "collisions": 9, "expected": 9.236842, "max_class": 3},
+    {"p": 43, "range": "small", "n_p": 26, "pair_tiles": 325, "collisions": 6, "expected": 7.386364, "max_class": 3},
+    {"p": 47, "range": "small", "n_p": 26, "pair_tiles": 325, "collisions": 6, "expected": 6.770833, "max_class": 2},
+    {"p": 61, "range": "small", "n_p": 23, "pair_tiles": 253, "collisions": 8, "expected": 4.080645, "max_class": 4},
+    {"p": 53, "range": "small", "n_p": 17, "pair_tiles": 136, "collisions": 0, "expected": 2.518519, "max_class": 1},
+    {"p": 59, "range": "small", "n_p": 17, "pair_tiles": 136, "collisions": 4, "expected": 2.266667, "max_class": 3},
+    {"p": 83, "range": "small", "n_p": 16, "pair_tiles": 120, "collisions": 2, "expected": 1.428571, "max_class": 2},
+    {"p": 89, "range": "small", "n_p": 16, "pair_tiles": 120, "collisions": 2, "expected": 1.333333, "max_class": 2},
+    {"p": 67, "range": "small", "n_p": 15, "pair_tiles": 105, "collisions": 1, "expected": 1.544118, "max_class": 2},
+    {"p": 73, "range": "small", "n_p": 14, "pair_tiles": 91, "collisions": 0, "expected": 1.229730, "max_class": 1},
+    {"p": 71, "range": "small", "n_p": 13, "pair_tiles": 78, "collisions": 0, "expected": 1.083333, "max_class": 1},
+    {"p": 79, "range": "small", "n_p": 13, "pair_tiles": 78, "collisions": 2, "expected": 0.975000, "max_class": 2},
+    {"p": 107, "range": "small", "n_p": 12, "pair_tiles": 66, "collisions": 1, "expected": 0.611111, "max_class": 2},
+    {"p": 97, "range": "small", "n_p": 11, "pair_tiles": 55, "collisions": 2, "expected": 0.561224, "max_class": 2},
+    {"p": 103, "range": "small", "n_p": 11, "pair_tiles": 55, "collisions": 1, "expected": 0.528846, "max_class": 2},
+    {"p": 113, "range": "small", "n_p": 11, "pair_tiles": 55, "collisions": 1, "expected": 0.482456, "max_class": 2},
+    {"p": 181, "range": "medium", "n_p": 11, "pair_tiles": 55, "collisions": 0, "expected": 0.302198, "max_class": 1}
+  ]
+}

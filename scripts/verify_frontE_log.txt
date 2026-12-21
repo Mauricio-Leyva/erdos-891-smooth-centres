@@ -1,0 +1,15 @@
+PASS: independent Python recomputation matches Rust Q=10^5 bit-for-bit in all integer counts
+      R_exact(Q=1e5) = 0.014456105  R_crude = 0.485462931
+PASS Q=1,000,000: |S|=8,562 R_exact=0.013086 R_crude=0.622768 total collisions=6,380 expected=6,364.3 z=+0.20
+      small : p=    33 inc=   3,741 tiles=   286,336 coll=    6,301 exp=    6279.98 z=+0.27 ratio=1.0033
+      medium: p=   126 inc=   2,300 tiles=    25,399 coll=       76 exp=      81.62 z=-0.62 ratio=0.9312
+      large : p= 5,207 inc=   7,012 tiles=     4,752 coll=        3 exp=       2.74 z=+0.16 ratio=1.0960
+PASS Q=10,000,000: |S|=72,435 R_exact=0.012913 R_crude=0.740164 total collisions=461,743 expected=461,723.3 z=+0.03
+      small : p=    46 inc=  36,039 tiles=21,493,334 coll=  458,529 exp=  458589.80 z=-0.09 ratio=0.9999
+      medium: p=   391 inc=  26,161 tiles= 1,432,301 coll=    3,203 exp=    3118.35 z=+1.52 ratio=1.0271
+      large : p=38,227 inc=  58,038 tiles=    90,763 coll=       11 exp=      15.14 z=-1.06 ratio=0.7266
+PASS Q=100,000,000: |S|=628,068 R_exact=0.012715 R_crude=0.837781 total collisions=34,751,547 expected=34,761,440.2 z=-1.70
+      small : p=    59 inc= 339,273 tiles=1,642,341,869 coll=34,617,383 exp=34627655.24 z=-1.77 ratio=0.9997
+      medium: p= 1,161 inc= 284,092 tiles=83,596,226 coll=  134,076 exp=  133686.94 z=+1.07 ratio=1.0029
+      large : p=291,754 inc= 493,769 tiles= 1,876,719 coll=       88 exp=      98.06 z=-1.02 ratio=0.8974
+ALL FRONT E ASSERTS PASS

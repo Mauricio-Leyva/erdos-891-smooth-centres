@@ -1,0 +1,9 @@
+'Erdos891.crt_kill_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos891.crt_rule_with_distinguished_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos891.omega_ge_six_of_four_shared_two_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos891.badK2List_length' does not depend on any axioms
+'Erdos891.badK2List_last' does not depend on any axioms
+'Erdos891.badK2List_nodup' does not depend on any axioms
+'Erdos891.badK2List_all_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos891.good_run_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Erdos891.good_run_13' depends on axioms: [propext, Classical.choice, Quot.sound]

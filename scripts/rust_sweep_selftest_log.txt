@@ -1,0 +1,8 @@
+erdos891_sweep selftest
+  PASS: Montgomery mul mod (4000 random products vs double-and-add)
+  PASS: is_prime known/small/80-bit checks (incl. Mont path >2^64)
+  PASS: prime-power tests
+  PASS: omega_gt_k direct == sieve for x<=20000, k=2..7
+  PASS: Pollard path 3-prime (>5000) true and 2-prime false
+  PASS: known witnesses 9699690 (omega=8), 4378/4374
+ALL SELFTESTS PASS

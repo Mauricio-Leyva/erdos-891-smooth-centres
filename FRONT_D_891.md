@@ -64,9 +64,12 @@ constant is $e^{5/6 - M_{\rm ert}}/(4\ln2\ln3) = 0.581588$, asserted in `verify_
 
 $M_{+1}$: same shape but a *smaller* constant — the subgroup obstruction (`FRONT_A` §5.4)
 deterministically deletes the 155 obstructed primes $p \le 10^4$ from $c+1$ (removing $\ge 0.16$
-mean units of $\omega$) and an unexplained tail anomaly deletes a further $\approx 0.4$ units.
-No clean constant is claimed for $M_{+1}$; the data trend ($0.809 \to 0.442$) supports
-$M_{+1} = o((\ln X)^2)$ as a density statement only.
+mean units of $\omega$). The earlier "unexplained tail anomaly" ($\approx 0.4$ units) was
+**resolved** in `FRONT_A` §5.4: the uniform baseline $\ln\ln X$ must be replaced by the triangle
+baseline $\mathbb{E}[\ln\ln c] = 3.2455$ (vs $3.7244$), and combining the $p\le 10^4$ subgroup law
+with the triangle tail matches both means within $0.07$. No clean constant is claimed for
+$M_{+1}$; the data trend ($0.809 \to 0.442$) supports $M_{+1} = o((\ln X)^2)$ as a density
+statement only.
 
 ## 4. Why no unconditional improvement is reachable (the honest list)
 

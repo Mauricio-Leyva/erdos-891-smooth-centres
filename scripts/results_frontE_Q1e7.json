@@ -1,0 +1,37 @@
+{
+  "source": "frontE_891.rs",
+  "Q": 10000000, "D": 23, "A": 2,
+  "num_q_in_S": 72435, "num_q_M_lt_m": 10, "inactive_p_incidences": 10,
+  "small_threshold": 259, "sqrt_Q": 3162,
+  "correlation_ratio_exact": 0.012912865042,
+  "correlation_ratio_crude": 0.740164464703,
+  "denominator_Mweights": 0.059114065021,
+  "pairs_G_exact_gt1": 461705,
+  "ranges": [
+    {"name": "small", "p_count": 46, "incidences": 36039, "pair_tiles": 21493334, "collisions": 458529, "expected": 458589.802757817, "variance": 447032.890901664, "z": -0.090939705, "ratio_actual_expected": 0.999867414, "excess_sum": -60.802757817, "local_R_exact": 0.011751652446, "local_R_crude": 0.526742818421, "max_excess_p": 53, "max_excess": 144.055556},
+    {"name": "medium", "p_count": 391, "incidences": 26161, "pair_tiles": 1432301, "collisions": 3203, "expected": 3118.352586586, "variance": 3110.109378550, "z": 1.517839534, "ratio_actual_expected": 1.027144914, "excess_sum": 84.647413414, "local_R_exact": 0.001158106880, "local_R_crude": 0.135345890475, "max_excess_p": 269, "max_excess": 28.366667},
+    {"name": "large", "p_count": 38227, "incidences": 58038, "pair_tiles": 90763, "collisions": 11, "expected": 15.138088929, "variance": 15.134864694, "z": -1.063678910, "ratio_actual_expected": 0.726643901, "excess_sum": -4.138088929, "local_R_exact": 0.000002010166, "local_R_crude": 0.045155548669, "max_excess_p": 34499, "max_excess": 0.999826}
+  ],
+  "top_primes_by_pair_tiles": [
+    {"p": 29, "range": "small", "n_p": 2578, "pair_tiles": 3321753, "collisions": 110677, "expected": 110725.100000, "max_class": 101},
+    {"p": 31, "range": "small", "n_p": 2389, "pair_tiles": 2852466, "collisions": 89219, "expected": 89139.562500, "max_class": 91},
+    {"p": 37, "range": "small", "n_p": 2006, "pair_tiles": 2011015, "collisions": 52943, "expected": 52921.447368, "max_class": 67},
+    {"p": 41, "range": "small", "n_p": 1831, "pair_tiles": 1675365, "collisions": 39881, "expected": 39889.642857, "max_class": 56},
+    {"p": 43, "range": "small", "n_p": 1725, "pair_tiles": 1486950, "collisions": 33865, "expected": 33794.318182, "max_class": 54},
+    {"p": 47, "range": "small", "n_p": 1562, "pair_tiles": 1219141, "collisions": 25353, "expected": 25398.770833, "max_class": 43},
+    {"p": 53, "range": "small", "n_p": 1338, "pair_tiles": 894453, "collisions": 16708, "expected": 16563.944444, "max_class": 40},
+    {"p": 59, "range": "small", "n_p": 1249, "pair_tiles": 779376, "collisions": 13001, "expected": 12989.600000, "max_class": 30},
+    {"p": 61, "range": "small", "n_p": 1228, "pair_tiles": 753378, "collisions": 12235, "expected": 12151.258065, "max_class": 31},
+    {"p": 67, "range": "small", "n_p": 1143, "pair_tiles": 652653, "collisions": 9510, "expected": 9597.838235, "max_class": 27},
+    {"p": 73, "range": "small", "n_p": 1038, "pair_tiles": 538203, "collisions": 7256, "expected": 7273.013514, "max_class": 24},
+    {"p": 71, "range": "small", "n_p": 1030, "pair_tiles": 529935, "collisions": 7303, "expected": 7360.208333, "max_class": 24},
+    {"p": 79, "range": "small", "n_p": 923, "pair_tiles": 425503, "collisions": 5316, "expected": 5318.787500, "max_class": 22},
+    {"p": 83, "range": "small", "n_p": 884, "pair_tiles": 390286, "collisions": 4643, "expected": 4646.261905, "max_class": 19},
+    {"p": 89, "range": "small", "n_p": 871, "pair_tiles": 378885, "collisions": 4263, "expected": 4209.833333, "max_class": 17},
+    {"p": 97, "range": "small", "n_p": 733, "pair_tiles": 268278, "collisions": 2761, "expected": 2737.530612, "max_class": 15},
+    {"p": 103, "range": "small", "n_p": 726, "pair_tiles": 263175, "collisions": 2482, "expected": 2530.528846, "max_class": 14},
+    {"p": 107, "range": "small", "n_p": 709, "pair_tiles": 250986, "collisions": 2366, "expected": 2323.944444, "max_class": 13},
+    {"p": 101, "range": "small", "n_p": 705, "pair_tiles": 248160, "collisions": 2387, "expected": 2432.941176, "max_class": 13},
+    {"p": 109, "range": "small", "n_p": 653, "pair_tiles": 212878, "collisions": 1870, "expected": 1935.254545, "max_class": 11}
+  ]
+}

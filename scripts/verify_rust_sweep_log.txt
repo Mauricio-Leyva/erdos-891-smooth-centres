@@ -1,0 +1,24 @@
+PASS: selftest log ends with ALL SELFTESTS PASS
+PASS internal ranges/smoothness/determinism: results_rust_k5_1e24.json
+PASS internal ranges/smoothness/determinism: results_rust_k6_1e20.json
+PASS internal ranges/smoothness/determinism: results_rust_k7_1e14.json
+PASS internal ranges/smoothness/determinism: results_rust_k6_1e24.json
+PASS internal ranges/smoothness/determinism: results_rust_k7_1e16.json
+PASS internal ranges/smoothness/determinism: results_rust_k7_1e18.json
+PASS internal ranges/smoothness/determinism: results_rust_k7_1e24.json
+PASS certified record reproduced exactly: k=5 @ 10^24 (54,792 bad, last_n=207,900, centres=519,993)
+PASS certified record reproduced exactly: k=6 @ 10^20 (893,250 bad, last_n=2,404,710, centres=436,292)
+PASS certified record reproduced exactly: k=7 @ 10^14 (16,313,640 bad, last_n=38,858,820, centres=32,420)
+PASS push k=6 @ 10^24: 893,250 bad starts, last_n=2,404,710, 1,483,419 centres, ranges == record
+PASS push k=7 @ 10^16: 16,313,640 bad starts, last_n=38,858,820, 105,217 centres, ranges == record
+PASS push k=7 @ 10^18: 16,313,640 bad starts, last_n=38,858,820, 287,457 centres, ranges == record
+PASS push k=7 @ 10^24: 16,313,640 bad starts, last_n=38,858,820, 3,032,936 centres, ranges == record
+PASS independent Python centre count: k5_1e24 = 519,993
+PASS independent Python centre count: k6_1e20 = 436,292
+PASS independent Python centre count: k7_1e14 = 32,420
+PASS independent Python centre count: k6_1e24 = 1,483,419
+PASS independent Python centre count: k7_1e16 = 105,217
+PASS independent Python centre count: k7_1e18 = 287,457
+PASS independent Python centre count: k7_1e24 = 3,032,936
+PASS cross-check vs earlier Python ladder JSON (counts, last_n, centres)
+ALL RUST SWEEP CROSS-CHECKS PASS
