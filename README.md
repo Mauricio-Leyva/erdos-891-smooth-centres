@@ -2,6 +2,8 @@
 
 A unified **verified partial result** on [Erdős Problem #891](https://www.erdosproblems.com/891), which asks whether for every integer $k \ge 2$ and all sufficiently large $n$, the interval $[n, n + P_k)$ (where $P_k = p_1 p_2 \cdots p_k$ is the $k$-th primorial) contains at least one integer $m$ with $\omega(m) > k$ distinct prime factors.
 
+> **Review status:** Rated **`PARTIAL`** by *Erdős Problem a Day* (reference `9n4ceg`, submitted from commit `1f29468`, 2026-12-22): [erdosproblemaday.com/submission/9n4ceg](https://erdosproblemaday.com/submission/9n4ceg). The reviewer independently re-derived Lemma 1 and reproduced the bad-start counts and last values for $k = 3$ through $6$ with their own sieve; the Rust engine and Lean 4 files were not run/built in the reviewer's environment.
+
 > **Note:** The full conjecture remains **open**. This repository establishes an unconditional general-$k$ density reduction theorem on the count $B_k(X)$ of bad starting points $n \le X$, exact multi-dimensional Zsigmondy–CRT bounds verified over **486 billion residue classes** in the `cert891` certification battery alone (`k = 2, 3, 4, 5`), certified multi-core sweeps for `k = 2, 3, 4, 5, 6, 7` (first `k = 7` record: to $10^{14}$, validated by independent sieve `audit7`), a **verified Lean 4 + mathlib formalization** of the combinatorial core (`lean/`: Lemma 1, offset/square lemmas, Lemma A1, Corollary A1b, the 455-fact, and key witnesses — zero `sorry`, zero `native_decide`, standard axioms only), heuristic/reduction analyses (`FRONT_A_891.md`, `FRONT_D_891.md`), and a Lean 4 feasibility assessment for the remaining Zsigmondy/enumeration layers (`FRONT_C_891.md`).
 
 ## Summary of Results
